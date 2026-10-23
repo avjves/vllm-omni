@@ -3044,6 +3044,7 @@ class AttentionConfig:
             "block_sparse",
             "name",
             "config",
+            "aiter_quant",
         }
         node_dict = dict(node)
         node_keys = set(node_dict)

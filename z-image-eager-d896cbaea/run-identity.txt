@@ -1,0 +1,12 @@
+## base
+run:  omni-prs/vllm-omni/2026-12-01/2050_zi-eager-base
+code: probe-base@d896cbaeab
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --guidance_scale 4.0 --warmup_calls 1 --num_iterations 3 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.eager
+
+## qknorm
+run:  omni-prs/vllm-omni/2026-12-01/2055_zi-eager-qknorm
+code: rocm-qknorm-rope@2b4e4cdb7e
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --guidance_scale 4.0 --warmup_calls 1 --num_iterations 3 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.eager
+

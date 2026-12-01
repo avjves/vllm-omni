@@ -1,0 +1,11 @@
+2026-12-01 19:03:43,088 INFO === Warmup 1/1 ===
+2026-12-01 19:03:49,909 INFO   Gen time:        6.714s
+2026-12-01 19:03:49,909 INFO   Peak memory:     26836.0 MB
+2026-12-01 19:03:49,910 INFO Warmup complete.
+2026-12-01 19:03:55,779 INFO   Gen time:        5.814s
+2026-12-01 19:03:55,779 INFO   Peak memory:     26542.0 MB
+2026-12-01 19:04:01,660 INFO   Gen time:        5.807s
+2026-12-01 19:04:01,660 INFO   Peak memory:     26542.0 MB
+2026-12-01 19:04:07,524 INFO   Gen time:        5.786s
+2026-12-01 19:04:07,524 INFO   Peak memory:     26542.0 MB
+2026-12-01 19:04:07,526 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 8 --ulysses-mode advanced_uaa --enforce-eager --diffusion-attention-backend FLASH_ATTN

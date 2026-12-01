@@ -1,0 +1,24 @@
+## base-a
+run:  omni-prs/vllm-omni/2026-12-01/1859_zi2-base-a-base
+code: probe-base@d896cbaeab
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --use_torch_compile --guidance_scale 4.0 --warmup_calls 2 --num_iterations 25 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.default
+
+## qknorm-a
+run:  omni-prs/vllm-omni/2026-12-01/1903_zi2-qknorm-a
+code: rocm-qknorm-rope@af6e83fb3b
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --use_torch_compile --guidance_scale 4.0 --warmup_calls 2 --num_iterations 25 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.default
+
+## base-b
+run:  omni-prs/vllm-omni/2026-12-01/1916_zi2-base-b-base
+code: probe-base@d896cbaeab
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --use_torch_compile --guidance_scale 4.0 --warmup_calls 2 --num_iterations 25 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.default
+
+## qknorm-b
+run:  omni-prs/vllm-omni/2026-12-01/1927_zi2-qknorm-b
+code: rocm-qknorm-rope@af6e83fb3b
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model Tongyi-MAI/Z-Image --seed 42 --prompt 'A crowded beach' --height 1088 --width 1920 --num_inference_steps 50 --ulysses_degree 8 --use_torch_compile --guidance_scale 4.0 --warmup_calls 2 --num_iterations 25 --attention_backend FLASH_ATTN --ulysses_mode advanced_uaa --output-directory /outputs/z_image.default
+

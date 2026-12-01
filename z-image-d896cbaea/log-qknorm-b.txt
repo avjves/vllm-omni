@@ -1,0 +1,58 @@
+2026-12-01 17:38:07,725 INFO === Warmup 1/2 ===
+2026-12-01 17:38:22,199 INFO   Gen time:        14.371s
+2026-12-01 17:38:22,199 INFO   Peak memory:     26836.0 MB
+2026-12-01 17:38:22,200 INFO === Warmup 2/2 ===
+2026-12-01 17:38:28,972 INFO   Gen time:        6.729s
+2026-12-01 17:38:28,972 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:38:28,973 INFO Warmup complete.
+2026-12-01 17:38:35,416 INFO   Gen time:        6.406s
+2026-12-01 17:38:35,416 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:38:41,901 INFO   Gen time:        6.405s
+2026-12-01 17:38:41,901 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:38:48,571 INFO   Gen time:        6.609s
+2026-12-01 17:38:48,571 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:38:58,163 INFO   Gen time:        9.527s
+2026-12-01 17:38:58,163 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:04,929 INFO   Gen time:        6.706s
+2026-12-01 17:39:04,929 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:10,951 INFO   Gen time:        5.978s
+2026-12-01 17:39:10,951 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:16,958 INFO   Gen time:        5.965s
+2026-12-01 17:39:16,958 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:22,904 INFO   Gen time:        5.905s
+2026-12-01 17:39:22,904 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:28,893 INFO   Gen time:        5.932s
+2026-12-01 17:39:28,893 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:34,903 INFO   Gen time:        5.948s
+2026-12-01 17:39:34,903 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:40,907 INFO   Gen time:        5.960s
+2026-12-01 17:39:40,907 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:46,894 INFO   Gen time:        5.937s
+2026-12-01 17:39:46,894 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:52,922 INFO   Gen time:        5.963s
+2026-12-01 17:39:52,922 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:39:58,867 INFO   Gen time:        5.900s
+2026-12-01 17:39:58,867 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:04,879 INFO   Gen time:        5.940s
+2026-12-01 17:40:04,879 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:10,885 INFO   Gen time:        5.931s
+2026-12-01 17:40:10,885 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:16,889 INFO   Gen time:        5.940s
+2026-12-01 17:40:16,889 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:22,897 INFO   Gen time:        5.930s
+2026-12-01 17:40:22,898 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:28,908 INFO   Gen time:        5.936s
+2026-12-01 17:40:28,908 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:34,912 INFO   Gen time:        5.936s
+2026-12-01 17:40:34,912 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:40,898 INFO   Gen time:        5.940s
+2026-12-01 17:40:40,898 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:46,911 INFO   Gen time:        5.936s
+2026-12-01 17:40:46,911 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:52,900 INFO   Gen time:        5.921s
+2026-12-01 17:40:52,900 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:40:58,866 INFO   Gen time:        5.917s
+2026-12-01 17:40:58,867 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:41:04,844 INFO   Gen time:        5.932s
+2026-12-01 17:41:04,844 INFO   Peak memory:     25648.0 MB
+2026-12-01 17:41:04,845 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 8 --ulysses-mode advanced_uaa --diffusion-attention-backend FLASH_ATTN

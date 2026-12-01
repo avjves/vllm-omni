@@ -1,0 +1,21 @@
+2026-12-01 18:03:26,722 INFO === Warmup 1/1 ===
+2026-12-01 18:04:13,335 INFO   Wall time:       46.609s
+2026-12-01 18:04:13,335 INFO   Gen time:        46.551s
+2026-12-01 18:04:13,335 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:04:13,335 INFO Warmup complete.
+2026-12-01 18:04:41,136 INFO   Wall time:       27.795s
+2026-12-01 18:04:41,136 INFO   Gen time:        27.765s
+2026-12-01 18:04:41,136 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:05:08,996 INFO   Wall time:       27.854s
+2026-12-01 18:05:08,996 INFO   Gen time:        27.827s
+2026-12-01 18:05:08,996 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:05:36,805 INFO   Wall time:       27.804s
+2026-12-01 18:05:36,805 INFO   Gen time:        27.782s
+2026-12-01 18:05:36,805 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:06:04,634 INFO   Wall time:       27.823s
+2026-12-01 18:06:04,634 INFO   Gen time:        27.794s
+2026-12-01 18:06:04,634 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:06:32,472 INFO   Wall time:       27.834s
+2026-12-01 18:06:32,472 INFO   Gen time:        27.812s
+2026-12-01 18:06:32,472 INFO   Peak memory:     84820.000 MB
+2026-12-01 18:06:32,473 INFO Server command: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-backend FLASH_ATTN

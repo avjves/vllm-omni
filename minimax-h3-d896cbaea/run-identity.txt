@@ -1,0 +1,36 @@
+## base
+run:  omni-prs/vllm-omni/2026-12-01/1834_mm2-base
+code: probe-base@d896cbaeab
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+
+## pad
+run:  omni-prs/vllm-omni/2026-12-01/1839_mm2-pad
+code: packed-pad-segment@e73acaa6cb
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+
+## pad-rocm
+run:  omni-prs/vllm-omni/2026-12-01/1941_mm2-pad-rocm
+code: pr3-rocm-only@aaba0f1c68
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+
+## qkv
+run:  omni-prs/vllm-omni/2026-12-01/1848_mm2-qkv
+code: packed-qkv-kernels@a27ecc65f9
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+
+## qkv-views
+run:  omni-prs/vllm-omni/2026-12-01/1953_mm2-qkv-views
+code: pr4-views-only@33cd3d2114
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+
+## qknorm
+run:  omni-prs/vllm-omni/2026-12-01/1853_mm2-qknorm
+code: rocm-qknorm-rope@af6e83fb3b
+gpus: 8 gpu exclusive, one MI355X node
+cmd:  HF_HUB_OFFLINE=1 VLLM_OMNI_PACKED_QKV=1 python .ci/integrations/vllm_omni/online_runner.py --model MiniMaxAI/MiniMax-H3 --seed 42 --prompt 'A cat flying through the universe on a broom, playing rap music from his boombox' --num_inference_steps 50 --fps 24 --height 768 --width 1344 --num_frames 124 --aspect_ratio 16:9 --extra_params '{"task": "t2va"}' --ulysses_degree 8 --text_encoder_tp_size 8 --use_parallel_vae --use_torch_compile --task_type fl2va --trust_remote_code --warmup_calls 1 --num_iterations 5 --attention_backend FLASH_ATTN --output-directory /outputs/minimax_h3.default
+

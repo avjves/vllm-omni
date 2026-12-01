@@ -1,0 +1,16 @@
+diff --git a/vllm_omni/diffusion/distributed/packed_qkv.py b/vllm_omni/diffusion/distributed/packed_qkv.py
+index 22b35703b..0e99c8a48 100644
+--- a/vllm_omni/diffusion/distributed/packed_qkv.py
++++ b/vllm_omni/diffusion/distributed/packed_qkv.py
+@@ -70,10 +70,7 @@ def packed_qkv_all_to_all(
+     dist.all_to_all_single(receive, send, group=group)
+     _synchronize(query, use_sync)
+     outputs = [
+-        receive[..., slot, :]
+-        .permute(1, 0, 2, 3, 4)
+-        .reshape(batch, world_size * tokens, local_heads, width)
+-        .contiguous()
++        receive[..., slot, :].permute(1, 0, 2, 3, 4).reshape(batch, world_size * tokens, local_heads, width)
+         for slot in range(3)
+     ]
+     return outputs[0], outputs[1], outputs[2]

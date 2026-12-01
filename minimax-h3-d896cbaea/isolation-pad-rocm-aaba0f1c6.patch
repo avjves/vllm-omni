@@ -1,0 +1,13 @@
+diff --git a/vllm_omni/diffusion/attention/backends/flash_attn.py b/vllm_omni/diffusion/attention/backends/flash_attn.py
+index 62b178c6b..cd745f344 100644
+--- a/vllm_omni/diffusion/attention/backends/flash_attn.py
++++ b/vllm_omni/diffusion/attention/backends/flash_attn.py
+@@ -351,7 +351,7 @@ class FlashAttentionBackend(AttentionBackend):
+         # npu_attn_varlen opt-in and rebuilds the padding mask itself if the
+         # packed contract fails. XPU: forward_xpu only takes the packed path
+         # when attn_mask is None, so models must keep constructing it there.
+-        return current_omni_platform.is_cuda() or current_omni_platform.is_npu()
++        return current_omni_platform.is_cuda_alike() or current_omni_platform.is_npu()
+ 
+     @classmethod
+     def supports_multi_doc_packed_varlen(cls, kv_cache_dtype: str | None = None) -> bool:

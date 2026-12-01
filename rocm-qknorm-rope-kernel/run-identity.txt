@@ -1,0 +1,4 @@
+run:  omni-prs/vllm-omni/2026-12-01/2016_hpp-bench
+code: rocm-qknorm-rope@af6e83fb3b+dirty.73239852
+gpus: gpu-list 0 exclusive, one MI355X node
+note: the uncommitted edits at run time were the test and docstring changes now committed in 2b4e4cdb7; the kernel code is identical to 2b4e4cdb7 and af6e83fb3.

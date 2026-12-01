@@ -1,0 +1,21 @@
+## base vs base-repeat
+video PSNR (dB): 46.194045
+audio SNR (dB): 19.0, correlation: 0.9938, samples: 165888
+## base vs pad
+video PSNR (dB): 46.183760
+audio SNR (dB): 19.5, correlation: 0.9943, samples: 165888
+## base vs pad-rocm
+video PSNR (dB): 46.194392
+audio SNR (dB): 18.8, correlation: 0.9935, samples: 165888
+## base vs qkv
+video PSNR (dB): 46.179900
+audio SNR (dB): 18.8, correlation: 0.9934, samples: 165888
+## base vs qkv-views
+video PSNR (dB): 46.200106
+audio SNR (dB): 18.9, correlation: 0.9935, samples: 165888
+## base vs qknorm
+video PSNR (dB): 25.265302
+audio SNR (dB): 12.8, correlation: 0.9744, samples: 165888
+## qknorm vs qknorm-repeat
+video PSNR (dB): 46.127770
+audio SNR (dB): 20.9, correlation: 0.9959, samples: 165888

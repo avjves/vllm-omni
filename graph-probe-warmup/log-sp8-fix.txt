@@ -1,0 +1,37 @@
+(DiffusionWorker_SP1_CFG1 pid=466641) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1_CFG0 pid=466637) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP2_CFG0 pid=466638) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP3_CFG1 pid=466643) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP3_CFG0 pid=466639) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP0_CFG1 pid=466640) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP0_CFG0 pid=466636) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP2_CFG1 pid=466642) INFO 12-01 15:22:00 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1_CFG1 pid=466641) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP3_CFG1 pid=466643) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP0_CFG1 pid=466640) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP2_CFG1 pid=466642) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP0_CFG0 pid=466636) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP2_CFG0 pid=466638) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP3_CFG0 pid=466639) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP1_CFG0 pid=466637) INFO 12-01 15:22:20 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker_SP0_CFG0 pid=466636) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP2_CFG0 pid=466638) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP3_CFG1 pid=466643) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP1_CFG0 pid=466637) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP3_CFG0 pid=466639) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP2_CFG1 pid=466642) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP1_CFG1 pid=466641) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+(DiffusionWorker_SP0_CFG1 pid=466640) INFO 12-01 15:22:35 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+2026-12-01 15:22:45,068 INFO   Peak memory:     32764.0 MB
+2026-12-01 15:22:54,319 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:03,595 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:12,876 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:22,121 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:31,374 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:40,695 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:50,009 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:23:59,299 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:24:08,536 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:24:17,813 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:24:27,112 INFO   Peak memory:     31576.0 MB
+2026-12-01 15:24:27,114 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 2 --ring 2 --cfg-parallel-size 2 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-backend FLASH_ATTN

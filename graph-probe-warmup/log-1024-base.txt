@@ -1,0 +1,40 @@
+(DiffusionWorker pid=447521) INFO 12-01 14:25:34 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:297] 
+(DiffusionWorker pid=447521) WARNING 12-01 14:25:44 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+2026-12-01 14:26:00,310 INFO   Peak memory:     23538.0 MB
+2026-12-01 14:26:05,744 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:11,185 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:16,599 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:22,051 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:27,513 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:32,955 INFO   Peak memory:     23300.0 MB
+2026-12-01 14:26:32,957 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-backend FLASH_ATTN

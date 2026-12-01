@@ -1,0 +1,269 @@
+(DiffusionWorker_SP2_CFG0 pid=449625) INFO 12-01 14:48:47 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP0_CFG1 pid=449627) INFO 12-01 14:48:47 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP0_CFG0 pid=449623) INFO 12-01 14:48:47 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP3_CFG0 pid=449626) INFO 12-01 14:48:47 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1_CFG0 pid=449624) INFO 12-01 14:48:48 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP3_CFG1 pid=449630) INFO 12-01 14:48:48 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1_CFG1 pid=449628) INFO 12-01 14:48:48 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP2_CFG1 pid=449629) INFO 12-01 14:48:48 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/cuda_graph.py", line 286, in _capture
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.module(**static)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/graph.py", line 60, in forward
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._fn(**kwargs)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/pipeline_z_image.py", line 252, in _denoise_graph_forward
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self.transformer(latents, timestep, prompt_embeds)[0]
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return self._call_impl(*args, **kwargs)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     return forward_call(*args, **kwargs)
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 1067, in forward
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     x_cos, x_sin = self.rope_embedder(torch.cat(x_pos_ids, dim=0))
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]   File "vllm_omni/diffusion/models/z_image/z_image_transformer.py", line 615, in __call__
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]     self.cos_cached = [c.to(device) for c in self.cos_cached]
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297]                        ^^^^^^^^^^^^
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:55 [cuda_graph.py:297] 
+(DiffusionWorker_SP0_CFG1 pid=449627) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2_CFG1 pid=449629) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3_CFG1 pid=449630) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1_CFG1 pid=449628) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3_CFG0 pid=449626) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2_CFG0 pid=449625) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1_CFG0 pid=449624) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP0_CFG0 pid=449623) WARNING 12-01 14:48:57 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+2026-12-01 14:51:22,562 INFO   Peak memory:     48444.0 MB
+2026-12-01 14:51:32,789 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:51:42,503 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:51:52,193 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:01,914 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:11,609 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:21,296 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:31,018 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:40,734 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:52:50,457 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:53:00,146 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:53:09,853 INFO   Peak memory:     53778.0 MB
+2026-12-01 14:53:09,855 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 2 --ring 2 --cfg-parallel-size 2 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-backend FLASH_ATTN

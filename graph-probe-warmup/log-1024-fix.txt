@@ -1,0 +1,11 @@
+(DiffusionWorker pid=448461) INFO 12-01 14:35:15 [graph.py:201] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker pid=448461) INFO 12-01 14:35:30 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (1 resident)
+(DiffusionWorker pid=448461) INFO 12-01 14:35:39 [cuda_graph.py:320] ZImage DiT CUDA graph captured for None (2 resident)
+2026-12-01 14:35:45,959 INFO   Peak memory:     25060.0 MB
+2026-12-01 14:35:51,364 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:35:56,786 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:36:02,225 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:36:07,624 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:36:13,030 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:36:18,473 INFO   Peak memory:     24498.0 MB
+2026-12-01 14:36:18,475 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-backend FLASH_ATTN

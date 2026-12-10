@@ -148,6 +148,13 @@ def _dit_any_rank_failed(local_failed: bool) -> bool:
     return bool(signal.item())
 
 
+def _synchronized_time() -> float:
+    """Return ``time.perf_counter()`` after all queued device work has finished."""
+    if torch.accelerator.is_available():
+        torch.accelerator.synchronize()
+    return time.perf_counter()
+
+
 def _normalize_pipeline_outputs(
     outputs: object,
     *,
@@ -1108,6 +1115,10 @@ class DiffusionModelRunner(DiffusionStagePayloadMixin):
                 track_prompt_embed_cache_stats(prompt_cache_stats),
             ):
                 with record_function(record_name):
+                    # Wall time of the pipeline call alone, measured between device
+                    # synchronizations. It excludes engine scheduling, pre-processing,
+                    # post-processing and output transport.
+                    pipeline_start = _synchronized_time()
                     try:
                         check_request_cancellation()
                         run_stage = getattr(self.pipeline, "run_stage", None)
@@ -1121,6 +1132,11 @@ class DiffusionModelRunner(DiffusionStagePayloadMixin):
                             allow_single_output=allow_single_output,
                             pipeline_name=type(self.pipeline).__name__,
                         )
+                        pipeline_forward_ms = (_synchronized_time() - pipeline_start) * 1000.0
+                        for output in outputs:
+                            if output.stage_durations is None:
+                                output.stage_durations = {}
+                            output.stage_durations.setdefault("pipeline_forward_ms", pipeline_forward_ms)
                     except DiffusionRequestAbortedError as exc:
                         # The checkpoint aborts only a fully cancelled wave;
                         # a mixed batch must keep running for its live peers.

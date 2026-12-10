@@ -2076,3 +2076,27 @@ def test_preparation_failure_recomputes_layout_for_surviving_request():
     )
     assert previous.plan.chunk_size == 4
     assert actual.plan.chunk_size == 12 and actual.plan.num_chunks == 1
+
+
+@pytest.mark.core_model
+@pytest.mark.cpu
+@pytest.mark.parametrize("stage_durations", [None, {"decode": 1.0}])
+def test_request_forward_reports_the_pipeline_call_time(stage_durations, monkeypatch):
+    runner = _make_runner(cache_backend=None, cache_backend_name="none")
+    runner.pipeline = _DummyPipeline(output=DiffusionOutput(output="ok", stage_durations=stage_durations))
+    clock = iter([10.0, 10.25])
+    monkeypatch.setattr(model_runner_module, "_synchronized_time", lambda: next(clock))
+    monkeypatch.setattr(model_runner_module, "set_forward_context", lambda **kwargs: real_set_forward_context())
+    request = _make_request()
+
+    result = runner._execute_request_list(
+        [request],
+        od_config=runner.od_config,
+        allow_single_output=True,
+        require_request_batch_support=False,
+        record_name="test_pipeline_time",
+        record_output_peak_memory=False,
+    )
+
+    output = result.get_request_output(request.request_id).result
+    assert output.stage_durations == {**(stage_durations or {}), "pipeline_forward_ms": 250.0}

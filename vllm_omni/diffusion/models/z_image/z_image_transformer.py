@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.nn.utils.rnn import pad_sequence
 from vllm.logger import init_logger
 from vllm.model_executor.layers.activation import SiluAndMul
@@ -65,6 +66,16 @@ SEQ_MULTI_OF = 32
 LEARNED_PADDING = "learned"
 ZERO_MASKED_PADDING = "zero_masked"
 logger = init_logger(__name__)
+
+
+def _ulysses_head_padding(num_heads: int) -> int:
+    """Zero heads to append so that the Ulysses degree divides the head count of an SP attention call."""
+    if not is_forward_context_available():
+        return 0
+    ctx = get_forward_context()
+    if ctx.omni_diffusion_config is None or not ctx.sp_active:
+        return 0
+    return (-num_heads) % ctx.omni_diffusion_config.parallel_config.ulysses_degree
 
 
 class UnifiedPrepare(nn.Module):
@@ -383,6 +394,11 @@ class ZImageAttention(nn.Module):
         if attention_mask is not None and attention_mask.ndim == 2:
             attention_mask = attention_mask[:, None, None, :]
 
+        num_heads = query.shape[2]
+        head_pad = _ulysses_head_padding(num_heads) if key.shape[2] == num_heads else 0
+        if head_pad:
+            query, key, value = (F.pad(t, (0, 0, 0, head_pad)) for t in (query, key, value))
+
         # Compute joint attention
         hidden_states = self.attn(
             query,
@@ -390,6 +406,8 @@ class ZImageAttention(nn.Module):
             value,
             # attn_mask=attention_mask, # we don't support multi prompts now.
         )
+        if head_pad:
+            hidden_states = hidden_states[:, :, :num_heads]
 
         # Reshape back
         hidden_states = hidden_states.flatten(2, 3)

@@ -53,7 +53,7 @@ outputs = omni.generate(
 
     In hybrid Ulysses + Ring mode, Ring still requires every rank in the same ring group to observe the same post-Ulysses sequence length. If that condition is not met, vLLM-Omni raises a validation error instead of entering the ring kernel with inconsistent shapes.
 
-To enable the experimental UAA mode, use a model/configuration that requires it. For example, `Tongyi-MAI/Z-Image-Turbo` has 30 attention heads, so `ulysses_degree=4` requires UAA because 30 is not divisible by 4:
+To enable the experimental UAA mode, set `ulysses_mode="advanced_uaa"`. For example, `Tongyi-MAI/Z-Image-Turbo` has 30 attention heads, which `ulysses_degree=4` does not divide, and UAA handles the uneven split:
 
 ```python
 omni = Omni(
@@ -64,6 +64,8 @@ omni = Omni(
     ),
 )
 ```
+
+Z-Image models do not need UAA for their head count: in the default strict mode they pad their attention heads with zero heads to a multiple of `ulysses_degree` and drop them after attention.
 
 ### Alternative Methods
 
@@ -192,7 +194,7 @@ python examples/offline_inference/text_to_image/text_to_image.py \
 vllm serve Qwen/Qwen-Image --omni --port 8091 --usp 2
 ```
 
-**Ulysses-SP with UAA mode** (for models with non-divisible head counts):
+**Ulysses-SP with UAA mode** (head counts or sequence lengths that the Ulysses degree does not divide; Z-Image also runs with `--usp 4` in the default strict mode):
 
 ```bash
 vllm serve Tongyi-MAI/Z-Image-Turbo --omni --port 8091 --usp 4 --ulysses-mode advanced_uaa

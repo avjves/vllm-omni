@@ -1,5 +1,5 @@
-brr: queued as j2683 — position 2 of 3
-brr: got gpu 1,2 (job j2683) after 5s in the queue — cuda:0,1 are gpu 2,1
+brr: queued as j2704 — position 1 of 1
+brr: got gpu 0,1 (job j2704) after 3m18s in the queue
 pytest exit=0
 tests/diffusion/distributed/test_flux3_sp_parity.py::test_flux3_ulysses2_matches_one_rank[2-4-True] PASSED [  2%]
 tests/diffusion/distributed/test_flux3_sp_parity.py::test_flux3_ulysses2_matches_one_rank[2-5-False] PASSED [  4%]
@@ -46,4 +46,4 @@ tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_layer_
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_empty_list_does_not_crash PASSED [ 95%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_empty_returns_empty_set PASSED [ 97%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_direct_param PASSED [100%]
-================== 45 passed, 2 warnings in 121.84s (0:02:01) ==================
+================== 45 passed, 2 warnings in 119.58s (0:01:59) ==================

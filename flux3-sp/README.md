@@ -9,7 +9,7 @@ The PR head is on current main, which needs vLLM 0.35, so the change was measure
 | run | revision | parallelism | GPUs busy |
 |---|---|---|---|
 | cfg2-u1 | `ccb8246ef` (upstream main; Flux3 has no sequence parallelism there) | CFG parallel 2, Ulysses 1 | 2 |
-| cfg2-u4 | `64698ecda` = `ccb8246ef` + this PR | CFG parallel 2, Ulysses 4 | 8 |
+| cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR (it differs only in the parity test) | CFG parallel 2, Ulysses 4 | 8 |
 
 ## Commands
 
@@ -34,11 +34,11 @@ Time per request is the server's `stage_0_gen_ms`, with the client's wall time n
 | cfg2-u1 | 14.295 ± 0.044 | 14.337 ± 0.046 | 14.0 (3.57 it/s) | 29964 | |
 | cfg2-u4 | 5.006 ± 0.022 | 5.045 ± 0.025 | 4.8 (10.46 it/s) | 27850 | -65.0% |
 
-The images show the same scene (PSNR 36.9 dB). The two runs split the attention work differently across GPUs (Ulysses 4 shards the sequence, Ulysses 1 does not), so the bf16 rounding differs; the 2-GPU parity test matches the single-rank output to 2e-3 in fp32.
+The images show the same scene (PSNR 36.9 dB). The two runs split the attention work differently across GPUs (Ulysses 4 shards the sequence, Ulysses 1 does not), so the bf16 rounding differs; the 2-GPU parity test matches the single-rank output to 1e-4 in fp32.
 
 ## Files
 
 - `cfg2-u1.png`, `cfg2-u4.png`: the output images.
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 10 timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
-- `tests.txt`: `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py` at `64698ecda`: 45 passed.
+- `tests.txt`: `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py` at `d37d56a59` = `ccb8246ef` + this PR: 45 passed.

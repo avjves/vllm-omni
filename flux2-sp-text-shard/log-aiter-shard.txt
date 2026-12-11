@@ -1,0 +1,109 @@
+2026-12-11 13:58:13,594 INFO Starting server: vllm-omni serve black-forest-labs/FLUX.2-dev --omni --port 8098 --usp 8 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-config '{"default":{"backend":"AITER_QUANT_ATTN","aiter_quant":{"format":"bf16","kv_splits":"auto"}}}'
+(APIServer pid=146315) INFO 12-11 13:58:34 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP2 pid=146685) WARNING 12-11 14:00:02 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP2 pid=146685) INFO 12-11 14:00:02 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP4 pid=146687) WARNING 12-11 14:00:02 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP4 pid=146687) INFO 12-11 14:00:02 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP7 pid=146690) WARNING 12-11 14:00:03 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP7 pid=146690) INFO 12-11 14:00:03 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP0 pid=146683) WARNING 12-11 14:00:03 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP0 pid=146683) INFO 12-11 14:00:03 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP5 pid=146688) WARNING 12-11 14:00:03 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP5 pid=146688) INFO 12-11 14:00:03 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP3 pid=146686) WARNING 12-11 14:00:04 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP3 pid=146686) INFO 12-11 14:00:04 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP1 pid=146684) WARNING 12-11 14:00:04 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP1 pid=146684) INFO 12-11 14:00:04 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+(DiffusionWorker_SP6 pid=146689) WARNING 12-11 14:00:04 [graph.py:241] diffusion_use_graph=True is ignored: Flux2Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_SP6 pid=146689) INFO 12-11 14:00:04 [compile.py:103] Regional compilation applied to 56 module(s) for repeated blocks ['Flux2TransformerBlock', 'Flux2SingleTransformerBlock'].
+2026-12-11 14:00:34,596 INFO   Wall time:       5.952s
+2026-12-11 14:00:34,597 INFO   Stage durations: {"pipeline_forward_ms": 5865.002604085021, "queue_wait_ms": 0.3238359931856394, "stage_0_gen_ms": 5913.274849997833}
+2026-12-11 14:00:34,597 INFO   Peak memory:     110212.0 MB
+2026-12-11 14:00:39,157 INFO   Wall time:       4.546s
+2026-12-11 14:00:39,158 INFO   Stage durations: {"pipeline_forward_ms": 4492.932257940993, "queue_wait_ms": 0.3810320049524307, "stage_0_gen_ms": 4532.2135399328545}
+2026-12-11 14:00:39,158 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:00:43,724 INFO   Wall time:       4.551s
+2026-12-11 14:00:43,724 INFO   Stage durations: {"pipeline_forward_ms": 4495.68895495031, "queue_wait_ms": 0.4539709771052003, "stage_0_gen_ms": 4536.299151019193}
+2026-12-11 14:00:43,724 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:00:48,302 INFO   Wall time:       4.564s
+2026-12-11 14:00:48,302 INFO   Stage durations: {"pipeline_forward_ms": 4507.754192920402, "queue_wait_ms": 0.3356450470164418, "stage_0_gen_ms": 4548.906851909123}
+2026-12-11 14:00:48,302 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:00:52,897 INFO   Wall time:       4.579s
+2026-12-11 14:00:52,897 INFO   Stage durations: {"pipeline_forward_ms": 4520.794191979803, "queue_wait_ms": 0.306780100800097, "stage_0_gen_ms": 4563.596197986044}
+2026-12-11 14:00:52,897 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:00:57,492 INFO   Wall time:       4.585s
+2026-12-11 14:00:57,492 INFO   Stage durations: {"pipeline_forward_ms": 4530.952878063545, "queue_wait_ms": 0.39888895116746426, "stage_0_gen_ms": 4570.675082039088}
+2026-12-11 14:00:57,492 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:02,091 INFO   Wall time:       4.590s
+2026-12-11 14:01:02,091 INFO   Stage durations: {"pipeline_forward_ms": 4536.3901880336925, "queue_wait_ms": 0.2967140171676874, "stage_0_gen_ms": 4577.093353960663}
+2026-12-11 14:01:02,091 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:06,707 INFO   Wall time:       4.607s
+2026-12-11 14:01:06,707 INFO   Stage durations: {"pipeline_forward_ms": 4545.649904059246, "queue_wait_ms": 0.3156240563839674, "stage_0_gen_ms": 4594.024362973869}
+2026-12-11 14:01:06,707 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:11,328 INFO   Wall time:       4.611s
+2026-12-11 14:01:11,328 INFO   Stage durations: {"pipeline_forward_ms": 4553.275458980352, "queue_wait_ms": 0.3088038647547364, "stage_0_gen_ms": 4595.455962000415}
+2026-12-11 14:01:11,328 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:15,949 INFO   Wall time:       4.612s
+2026-12-11 14:01:15,949 INFO   Stage durations: {"pipeline_forward_ms": 4558.9784670155495, "queue_wait_ms": 0.3445959882810712, "stage_0_gen_ms": 4597.62874210719}
+2026-12-11 14:01:15,949 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:20,576 INFO   Wall time:       4.616s
+2026-12-11 14:01:20,576 INFO   Stage durations: {"pipeline_forward_ms": 4563.1583399372175, "queue_wait_ms": 0.2756549511104822, "stage_0_gen_ms": 4602.624799008481}
+2026-12-11 14:01:20,576 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:25,208 INFO   Wall time:       4.622s
+2026-12-11 14:01:25,208 INFO   Stage durations: {"pipeline_forward_ms": 4569.447549059987, "queue_wait_ms": 0.2713971771299839, "stage_0_gen_ms": 4606.805553892627}
+2026-12-11 14:01:25,208 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:29,846 INFO   Wall time:       4.628s
+2026-12-11 14:01:29,846 INFO   Stage durations: {"pipeline_forward_ms": 4576.724049053155, "queue_wait_ms": 0.2170150401070714, "stage_0_gen_ms": 4614.876136998646}
+2026-12-11 14:01:29,846 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:34,494 INFO   Wall time:       4.639s
+2026-12-11 14:01:34,494 INFO   Stage durations: {"pipeline_forward_ms": 4584.490264998749, "queue_wait_ms": 0.3369350451976061, "stage_0_gen_ms": 4623.05828591343}
+2026-12-11 14:01:34,494 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:39,142 INFO   Wall time:       4.639s
+2026-12-11 14:01:39,142 INFO   Stage durations: {"pipeline_forward_ms": 4586.746340035461, "queue_wait_ms": 0.34578994382172823, "stage_0_gen_ms": 4625.166859012097}
+2026-12-11 14:01:39,142 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:43,805 INFO   Wall time:       4.653s
+2026-12-11 14:01:43,805 INFO   Stage durations: {"pipeline_forward_ms": 4594.901208998635, "queue_wait_ms": 0.2625139895826578, "stage_0_gen_ms": 4637.078006984666}
+2026-12-11 14:01:43,805 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:48,488 INFO   Wall time:       4.673s
+2026-12-11 14:01:48,488 INFO   Stage durations: {"pipeline_forward_ms": 4593.584012007341, "queue_wait_ms": 0.4753429675474763, "stage_0_gen_ms": 4655.380934942514}
+2026-12-11 14:01:48,488 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:53,139 INFO   Wall time:       4.642s
+2026-12-11 14:01:53,139 INFO   Stage durations: {"pipeline_forward_ms": 4590.785232023336, "queue_wait_ms": 0.23267907090485096, "stage_0_gen_ms": 4627.8719999827445}
+2026-12-11 14:01:53,139 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:01:57,801 INFO   Wall time:       4.652s
+2026-12-11 14:01:57,801 INFO   Stage durations: {"pipeline_forward_ms": 4598.896825918928, "queue_wait_ms": 0.27057703118771315, "stage_0_gen_ms": 4637.564155040309}
+2026-12-11 14:01:57,801 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:02,468 INFO   Wall time:       4.658s
+2026-12-11 14:02:02,468 INFO   Stage durations: {"pipeline_forward_ms": 4606.9728549337015, "queue_wait_ms": 0.2587670460343361, "stage_0_gen_ms": 4644.494226900861}
+2026-12-11 14:02:02,468 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:07,128 INFO   Wall time:       4.650s
+2026-12-11 14:02:07,128 INFO   Stage durations: {"pipeline_forward_ms": 4597.079657949507, "queue_wait_ms": 0.2089841291308403, "stage_0_gen_ms": 4635.600488982163}
+2026-12-11 14:02:07,128 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:11,800 INFO   Wall time:       4.662s
+2026-12-11 14:02:11,800 INFO   Stage durations: {"pipeline_forward_ms": 4605.929659912363, "queue_wait_ms": 0.3009120700880885, "stage_0_gen_ms": 4648.299076012336}
+2026-12-11 14:02:11,800 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:16,471 INFO   Wall time:       4.661s
+2026-12-11 14:02:16,471 INFO   Stage durations: {"pipeline_forward_ms": 4605.352372978814, "queue_wait_ms": 0.28447702061384916, "stage_0_gen_ms": 4646.906285895966}
+2026-12-11 14:02:16,471 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:21,151 INFO   Wall time:       4.670s
+2026-12-11 14:02:21,151 INFO   Stage durations: {"pipeline_forward_ms": 4617.13064997457, "queue_wait_ms": 0.30886498279869556, "stage_0_gen_ms": 4655.693071894348}
+2026-12-11 14:02:21,151 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:25,824 INFO   Wall time:       4.664s
+2026-12-11 14:02:25,824 INFO   Stage durations: {"pipeline_forward_ms": 4607.57888504304, "queue_wait_ms": 0.435784924775362, "stage_0_gen_ms": 4649.69877700787}
+2026-12-11 14:02:25,824 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:30,497 INFO   Wall time:       4.663s
+2026-12-11 14:02:30,497 INFO   Stage durations: {"pipeline_forward_ms": 4609.526167972945, "queue_wait_ms": 0.3324089339002967, "stage_0_gen_ms": 4649.252176051959}
+2026-12-11 14:02:30,497 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:35,187 INFO   Wall time:       4.673s
+2026-12-11 14:02:35,187 INFO   Stage durations: {"pipeline_forward_ms": 4611.419248976745, "queue_wait_ms": 0.569924945011735, "stage_0_gen_ms": 4658.534066053107}
+2026-12-11 14:02:35,187 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:39,862 INFO   Wall time:       4.665s
+2026-12-11 14:02:39,862 INFO   Stage durations: {"pipeline_forward_ms": 4612.141391960904, "queue_wait_ms": 1.9584799883887172, "stage_0_gen_ms": 4649.041500873864}
+2026-12-11 14:02:39,862 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:44,546 INFO   Wall time:       4.673s
+2026-12-11 14:02:44,546 INFO   Stage durations: {"pipeline_forward_ms": 4616.708246059716, "queue_wait_ms": 0.35021489020437, "stage_0_gen_ms": 4659.338904195465}
+2026-12-11 14:02:44,546 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:49,241 INFO   Wall time:       4.678s
+2026-12-11 14:02:49,241 INFO   Stage durations: {"pipeline_forward_ms": 4621.233738027513, "queue_wait_ms": 0.2591080265119672, "stage_0_gen_ms": 4663.220320013352}
+2026-12-11 14:02:49,241 INFO   Peak memory:     110552.0 MB
+2026-12-11 14:02:49,242 INFO Server command: vllm-omni serve black-forest-labs/FLUX.2-dev --omni --port 8098 --usp 8 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-config '{"default":{"backend":"AITER_QUANT_ATTN","aiter_quant":{"format":"bf16","kv_splits":"auto"}}}'

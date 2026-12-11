@@ -1,0 +1,28 @@
+brr: queued as j2655 — position 2 of 2
+brr: still queued — position 1 of 1
+brr: got gpu 0,1 (job j2655) after 3m50s in the queue
+exit=0
+tests/diffusion/distributed/test_flux2_sp_text_shard_parity.py::test_flux2_ulysses2_matches_one_rank[2-6-True] PASSED [  4%]
+tests/diffusion/distributed/test_flux2_sp_text_shard_parity.py::test_flux2_ulysses2_matches_one_rank[2-5-False] PASSED [  8%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_is_sharded_when_it_splits_evenly_and_the_image_is_not_padded[512-8-0-True] PASSED [ 13%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_is_sharded_when_it_splits_evenly_and_the_image_is_not_padded[512-4-0-True] PASSED [ 17%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_is_sharded_when_it_splits_evenly_and_the_image_is_not_padded[510-8-0-False] PASSED [ 21%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_is_sharded_when_it_splits_evenly_and_the_image_is_not_padded[512-8-16-False] PASSED [ 26%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_stays_replicated_without_sequence_parallelism[None] PASSED [ 30%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_stays_replicated_without_sequence_parallelism[1] PASSED [ 34%]
+tests/diffusion/models/flux2/test_flux2_sp_text_shard.py::test_text_stays_replicated_without_a_forward_context PASSED [ 39%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empty_or_whitespace_prompt[] PASSED [ 43%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empty_or_whitespace_prompt[   \t  ] PASSED [ 47%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_non_positive_steps[0] PASSED [ 52%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_non_positive_steps[-1] PASSED [ 56%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_rejects_list_with_empty_or_whitespace_element[prompt0] PASSED [ 60%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_rejects_list_with_empty_or_whitespace_element[prompt1] PASSED [ 65%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_rejects_list_with_empty_or_whitespace_element[prompt2] PASSED [ 69%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_keeps_kwarg_steps_when_sampling_is_none PASSED [ 73%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empty_output_grid[16-1-width] PASSED [ 78%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empty_output_grid[0-16-height] PASSED [ 82%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empty_output_grid[16-0-width] PASSED [ 86%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[16-16] PASSED [ 91%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[205-333] PASSED [ 95%]
+tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[None-None] PASSED [100%]
+================== 23 passed, 1 warning in 115.30s (0:01:55) ===================

@@ -1,0 +1,16 @@
+brr: got gpu 1,2 (job j2665) — cuda:0,1 are gpu 2,1
+exit=0
+tests/diffusion/distributed/test_z_image_strict_ulysses_parity.py::test_z_image_strict_ulysses2_with_padded_heads_matches_one_rank[2] PASSED [  7%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_head_padding_makes_the_ulysses_degree_divide_the_heads[30-8-2] PASSED [ 15%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_head_padding_makes_the_ulysses_degree_divide_the_heads[30-4-2] PASSED [ 23%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_head_padding_makes_the_ulysses_degree_divide_the_heads[30-6-0] PASSED [ 30%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_head_padding_makes_the_ulysses_degree_divide_the_heads[30-1-0] PASSED [ 38%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_head_padding_makes_the_ulysses_degree_divide_the_heads[32-8-0] PASSED [ 46%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_no_head_padding_outside_the_sequence_parallel_region PASSED [ 53%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_no_head_padding_without_a_forward_context PASSED [ 61%]
+tests/diffusion/models/z_image/test_z_image_ulysses_head_padding.py::test_padded_attention_matches_the_unpadded_attention PASSED [ 69%]
+tests/diffusion/models/z_image/test_zimage_tp_constraints.py::test_unified_prepare_applies_padding_masks_before_sharding PASSED [ 76%]
+tests/diffusion/models/z_image/test_zimage_tp_constraints.py::test_validate_zimage_tp_constraints_tp2_ok PASSED [ 84%]
+tests/diffusion/models/z_image/test_zimage_tp_constraints.py::test_validate_zimage_tp_constraints_tp4_fails_on_heads PASSED [ 92%]
+tests/diffusion/models/z_image/test_zimage_tp_constraints.py::test_validate_zimage_tp_constraints_tp3_fails_on_ffn_hidden_dim PASSED [100%]
+=================== 13 passed, 1 warning in 61.67s (0:01:01) ===================

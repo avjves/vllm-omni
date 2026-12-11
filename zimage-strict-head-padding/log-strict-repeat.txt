@@ -1,0 +1,132 @@
+2026-12-11 14:59:50,592 INFO Starting server: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 8 --stage-overrides '{"0":{"diffusion_use_graph":true}}'
+(APIServer pid=188455) INFO 12-11 15:00:11 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP0 pid=188823) INFO 12-11 15:01:22 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP2 pid=188825) INFO 12-11 15:01:22 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP5 pid=188828) INFO 12-11 15:01:22 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP6 pid=188829) INFO 12-11 15:01:22 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP4 pid=188827) INFO 12-11 15:01:23 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP1 pid=188824) INFO 12-11 15:01:24 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP3 pid=188826) INFO 12-11 15:01:24 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP7 pid=188830) INFO 12-11 15:01:24 [graph.py:207] ZImage DiT: diffusion_use_graph=True
+(DiffusionWorker_SP0 pid=188823) INFO 12-11 15:01:28 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP2 pid=188825) INFO 12-11 15:01:29 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP5 pid=188828) INFO 12-11 15:01:29 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP4 pid=188827) INFO 12-11 15:01:30 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP6 pid=188829) INFO 12-11 15:01:30 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP1 pid=188824) INFO 12-11 15:01:30 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP7 pid=188830) INFO 12-11 15:01:31 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP3 pid=188826) INFO 12-11 15:01:32 [compile.py:103] Regional compilation applied to 34 module(s) for repeated blocks ['ZImageTransformerBlock'].
+(DiffusionWorker_SP0 pid=188823) WARNING 12-11 15:01:35 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP0 pid=188823) WARNING 12-11 15:01:35 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP0 pid=188823) WARNING 12-11 15:01:35 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1 pid=188824) WARNING 12-11 15:01:35 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP1 pid=188824) WARNING 12-11 15:01:35 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP1 pid=188824) WARNING 12-11 15:01:35 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP6 pid=188829) WARNING 12-11 15:01:35 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP6 pid=188829) WARNING 12-11 15:01:35 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP6 pid=188829) WARNING 12-11 15:01:35 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP5 pid=188828) WARNING 12-11 15:01:36 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP5 pid=188828) WARNING 12-11 15:01:36 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP5 pid=188828) WARNING 12-11 15:01:36 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP4 pid=188827) WARNING 12-11 15:01:36 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP4 pid=188827) WARNING 12-11 15:01:36 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP4 pid=188827) WARNING 12-11 15:01:36 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP7 pid=188830) WARNING 12-11 15:01:36 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP7 pid=188830) WARNING 12-11 15:01:36 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP7 pid=188830) WARNING 12-11 15:01:36 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2 pid=188825) WARNING 12-11 15:01:36 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP2 pid=188825) WARNING 12-11 15:01:36 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP2 pid=188825) WARNING 12-11 15:01:36 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3 pid=188826) WARNING 12-11 15:01:36 [cuda_graph.py:297] ZImage DiT CUDA graph capture failed:
+(DiffusionWorker_SP3 pid=188826) WARNING 12-11 15:01:36 [cuda_graph.py:297] Traceback (most recent call last):
+(DiffusionWorker_SP3 pid=188826) WARNING 12-11 15:01:36 [cuda_graph.py:297] RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP2 pid=188825) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP0 pid=188823) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP7 pid=188830) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP4 pid=188827) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP1 pid=188824) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP6 pid=188829) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP3 pid=188826) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+(DiffusionWorker_SP5 pid=188828) WARNING 12-11 15:01:37 [cuda_graph.py:260] ZImage DiT CUDA graphs disabled: RuntimeError: called a synchronizing CUDA operation
+2026-12-11 15:02:00,040 INFO   Wall time:       9.403s
+2026-12-11 15:02:00,040 INFO   Stage durations: {"queue_wait_ms": 0.33149810042232275, "stage_0_gen_ms": 9370.084427995607}
+2026-12-11 15:02:00,040 INFO   Peak memory:     26840.0 MB
+2026-12-11 15:02:05,210 INFO   Wall time:       5.153s
+2026-12-11 15:02:05,210 INFO   Stage durations: {"queue_wait_ms": 0.6276620551943779, "stage_0_gen_ms": 5135.730171925388}
+2026-12-11 15:02:05,210 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:10,396 INFO   Wall time:       5.168s
+2026-12-11 15:02:10,396 INFO   Stage durations: {"queue_wait_ms": 0.4084431566298008, "stage_0_gen_ms": 5150.72383498773}
+2026-12-11 15:02:10,396 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:15,598 INFO   Wall time:       5.184s
+2026-12-11 15:02:15,598 INFO   Stage durations: {"queue_wait_ms": 0.514863058924675, "stage_0_gen_ms": 5164.134770981036}
+2026-12-11 15:02:15,598 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:20,808 INFO   Wall time:       5.193s
+2026-12-11 15:02:20,808 INFO   Stage durations: {"queue_wait_ms": 0.3408410120755434, "stage_0_gen_ms": 5174.889932852238}
+2026-12-11 15:02:20,809 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:26,028 INFO   Wall time:       5.202s
+2026-12-11 15:02:26,028 INFO   Stage durations: {"queue_wait_ms": 0.35047600977122784, "stage_0_gen_ms": 5182.08857497666}
+2026-12-11 15:02:26,028 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:31,257 INFO   Wall time:       5.210s
+2026-12-11 15:02:31,257 INFO   Stage durations: {"queue_wait_ms": 0.3563560312613845, "stage_0_gen_ms": 5191.962452954613}
+2026-12-11 15:02:31,257 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:36,497 INFO   Wall time:       5.222s
+2026-12-11 15:02:36,497 INFO   Stage durations: {"queue_wait_ms": 0.28623000252991915, "stage_0_gen_ms": 5201.771795051172}
+2026-12-11 15:02:36,497 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:41,741 INFO   Wall time:       5.227s
+2026-12-11 15:02:41,741 INFO   Stage durations: {"queue_wait_ms": 0.4358150763437152, "stage_0_gen_ms": 5208.860383951105}
+2026-12-11 15:02:41,741 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:46,993 INFO   Wall time:       5.235s
+2026-12-11 15:02:46,993 INFO   Stage durations: {"queue_wait_ms": 0.34464686177670956, "stage_0_gen_ms": 5215.22537607234}
+2026-12-11 15:02:46,993 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:52,249 INFO   Wall time:       5.237s
+2026-12-11 15:02:52,249 INFO   Stage durations: {"queue_wait_ms": 0.33853796776384115, "stage_0_gen_ms": 5218.981814105064}
+2026-12-11 15:02:52,249 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:02:57,517 INFO   Wall time:       5.249s
+2026-12-11 15:02:57,517 INFO   Stage durations: {"queue_wait_ms": 0.30842190608382225, "stage_0_gen_ms": 5228.450695052743}
+2026-12-11 15:02:57,517 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:02,782 INFO   Wall time:       5.248s
+2026-12-11 15:03:02,782 INFO   Stage durations: {"queue_wait_ms": 0.3895149566233158, "stage_0_gen_ms": 5230.32225202769}
+2026-12-11 15:03:02,782 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:08,051 INFO   Wall time:       5.251s
+2026-12-11 15:03:08,051 INFO   Stage durations: {"queue_wait_ms": 0.4317070124670863, "stage_0_gen_ms": 5231.275613070466}
+2026-12-11 15:03:08,051 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:13,322 INFO   Wall time:       5.253s
+2026-12-11 15:03:13,322 INFO   Stage durations: {"queue_wait_ms": 0.5790089489892125, "stage_0_gen_ms": 5233.255935134366}
+2026-12-11 15:03:13,322 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:18,598 INFO   Wall time:       5.257s
+2026-12-11 15:03:18,598 INFO   Stage durations: {"queue_wait_ms": 0.3763349959626794, "stage_0_gen_ms": 5238.01057098899}
+2026-12-11 15:03:18,598 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:23,873 INFO   Wall time:       5.257s
+2026-12-11 15:03:23,873 INFO   Stage durations: {"queue_wait_ms": 0.3859790740534663, "stage_0_gen_ms": 5238.960296032019}
+2026-12-11 15:03:23,873 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:29,152 INFO   Wall time:       5.261s
+2026-12-11 15:03:29,152 INFO   Stage durations: {"queue_wait_ms": 0.3636860055848956, "stage_0_gen_ms": 5242.020388948731}
+2026-12-11 15:03:29,152 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:34,436 INFO   Wall time:       5.267s
+2026-12-11 15:03:34,437 INFO   Stage durations: {"queue_wait_ms": 0.36547903437167406, "stage_0_gen_ms": 5247.549246065319}
+2026-12-11 15:03:34,437 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:39,726 INFO   Wall time:       5.271s
+2026-12-11 15:03:39,726 INFO   Stage durations: {"queue_wait_ms": 0.30373490881174803, "stage_0_gen_ms": 5251.425495138392}
+2026-12-11 15:03:39,726 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:45,018 INFO   Wall time:       5.273s
+2026-12-11 15:03:45,018 INFO   Stage durations: {"queue_wait_ms": 0.42841292452067137, "stage_0_gen_ms": 5253.528791014105}
+2026-12-11 15:03:45,018 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:50,314 INFO   Wall time:       5.277s
+2026-12-11 15:03:50,314 INFO   Stage durations: {"queue_wait_ms": 0.30273396987468004, "stage_0_gen_ms": 5257.473431061953}
+2026-12-11 15:03:50,314 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:03:55,606 INFO   Wall time:       5.274s
+2026-12-11 15:03:55,606 INFO   Stage durations: {"queue_wait_ms": 0.42116199620068073, "stage_0_gen_ms": 5253.923702985048}
+2026-12-11 15:03:55,606 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:04:00,902 INFO   Wall time:       5.278s
+2026-12-11 15:04:00,902 INFO   Stage durations: {"queue_wait_ms": 0.2808310091495514, "stage_0_gen_ms": 5258.184265927412}
+2026-12-11 15:04:00,902 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:04:06,194 INFO   Wall time:       5.275s
+2026-12-11 15:04:06,194 INFO   Stage durations: {"queue_wait_ms": 0.3936300054192543, "stage_0_gen_ms": 5256.161952042021}
+2026-12-11 15:04:06,194 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:04:11,488 INFO   Wall time:       5.276s
+2026-12-11 15:04:11,488 INFO   Stage durations: {"queue_wait_ms": 0.36172301042824984, "stage_0_gen_ms": 5254.882712033577}
+2026-12-11 15:04:11,488 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:04:16,781 INFO   Wall time:       5.275s
+2026-12-11 15:04:16,781 INFO   Stage durations: {"queue_wait_ms": 0.37977006286382675, "stage_0_gen_ms": 5257.234251010232}
+2026-12-11 15:04:16,781 INFO   Peak memory:     25652.0 MB
+2026-12-11 15:04:16,782 INFO Server command: vllm-omni serve Tongyi-MAI/Z-Image --omni --port 8098 --usp 8 --stage-overrides '{"0":{"diffusion_use_graph":true}}'

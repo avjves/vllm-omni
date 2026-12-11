@@ -1,7 +1,7 @@
 {
  "run": "omni-prs/vllm-omni/2026-12-11/1550_b-f2-base3",
  "code": "pr-bench@dcbaa0967a",
- "note": "Every request, warm-up requests first; the timed requests are the last len(client_seconds).",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
  "stage_durations_ms": [
   {
    "pipeline_forward_ms": 7263.566852081567,
@@ -186,7 +186,39 @@
   110526.0,
   110526.0
  ],
- "client_seconds": [
+ "client_wall_seconds": [
+  7.357,
+  5.966,
+  5.98,
+  6.0,
+  6.02,
+  6.04,
+  6.05,
+  6.068,
+  6.076,
+  6.084,
+  6.097,
+  6.106,
+  6.118,
+  6.122,
+  6.128,
+  6.13,
+  6.138,
+  6.141,
+  6.151,
+  6.146,
+  6.153,
+  6.152,
+  6.159,
+  6.16,
+  6.17,
+  6.158,
+  6.165,
+  6.168,
+  6.167,
+  6.17
+ ],
+ "timed_gen_seconds": [
   6.025020652916282,
   6.034378417069092,
   6.051423177937977,

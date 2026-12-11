@@ -7,7 +7,8 @@ joint SingleStreamBlocks across image streams + text (Phase 2), optional late
 ModeBlocks (Phase 3, depth=0 by default).
 
 TP: QKVParallelLinear for attention; ColumnParallelLinear+RowParallelLinear for MLP.
-SP: not yet wired (_sp_plan = {}).
+SP: Ulysses/ring shard the image streams and, when it splits evenly, the text
+across the sequence-parallel ranks inside forward().
 """
 
 import contextlib
@@ -32,9 +33,11 @@ from vllm.model_executor.layers.linear import (
 from vllm.model_executor.models.interfaces import SupportsQuant
 from vllm.model_executor.models.utils import AutoWeightsLoader, WeightsMapper
 
+from vllm_omni.diffusion.attention.backends.abstract import AttentionMetadata
 from vllm_omni.diffusion.attention.layer import Attention
 from vllm_omni.diffusion.cache.cachedit import CacheDiTAdapterConfig
 from vllm_omni.diffusion.data import DiffusionParallelConfig, OmniDiffusionConfig
+from vllm_omni.diffusion.distributed.sp_sharding import sp_gather, sp_shard
 from vllm_omni.diffusion.layers.adalayernorm import AdaLayerNorm
 from vllm_omni.diffusion.layers.fused_qk_norm_rope import (
     _fused_cuda_supported,
@@ -622,11 +625,15 @@ class _SingleStreamBlock(nn.Module):
         pag_strength: float = 1.0,
         kv_lens: tuple[int, ...] | None = None,
         mod_index: Tensor | None = None,
+        joint_text_len: int = 0,
     ) -> Tensor:
         """Process an already-concatenated ``[content, text]`` stream.
 
         ``kv_lens`` gives each sample's valid prefix when the text of a batch was
         padded to a common length: each sample attends only to its own prefix.
+        ``joint_text_len`` marks a trailing text segment that is replicated on all
+        sequence-parallel ranks while the content is sharded: attention then
+        passes the text as joint tokens so that it is not exchanged as sequence.
         """
         if mod_index is not None:
             # Per-segment modulation rows; the gather fuses into the consumers.
@@ -638,7 +645,20 @@ class _SingleStreamBlock(nn.Module):
         # Joint QKV + attention
         q, k, v = self.kernel_adapter.qkv_qknorm_rope(self, prepared_input, pe)
         with _block_range("flux3/attn"):
-            if kv_lens is None:
+            if joint_text_len:
+                split = q.shape[1] - joint_text_len
+                attn_out = self.attn(
+                    q[:, :split],
+                    k[:, :split],
+                    v[:, :split],
+                    AttentionMetadata(
+                        joint_query=q[:, split:],
+                        joint_key=k[:, split:],
+                        joint_value=v[:, split:],
+                        joint_strategy="rear",
+                    ),
+                )
+            elif kv_lens is None:
                 attn_out = self.attn(q, k, v, None)
             else:
                 attn_out = torch.cat(
@@ -672,6 +692,7 @@ class _SingleStreamBlock(nn.Module):
         pag_strength: float = 1.0,
         kv_lens: tuple[int, ...] | None = None,
         mod_index: Tensor | None = None,
+        joint_text_len: int = 0,
     ) -> tuple[Tensor, Tensor | None]:
         """Run separate streams (compatibility) or one pre-joined stream.
 
@@ -683,7 +704,10 @@ class _SingleStreamBlock(nn.Module):
         if encoder_hidden_states is None:
             if mod_ctx is not None:
                 raise ValueError("mod_ctx must be None for a pre-joined stream")
-            return self._forward_joint(hidden_states, mod_x, pe, pag, pag_strength, kv_lens, mod_index), None
+            return (
+                self._forward_joint(hidden_states, mod_x, pe, pag, pag_strength, kv_lens, mod_index, joint_text_len),
+                None,
+            )
 
         if mod_ctx is None:
             raise ValueError("mod_ctx is required for separate content and text streams")
@@ -1069,6 +1093,46 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
         """
         return timesteps[:, :1]
 
+    def _sequence_parallel_size(self) -> int:
+        size = self.parallel_config.sequence_parallel_size
+        return size if size and size > 1 else 1
+
+    def prepare_static_conditioning(self, precomputed: dict, active_kwargs: Iterable[str]) -> dict:
+        """Shard the output of precompute_static_conditioning for sequence parallelism.
+
+        The image streams are sharded when every active stream splits evenly across
+        the ranks, and the text when it splits evenly too; otherwise the text stays
+        replicated and attention treats it as joint tokens.
+        """
+        if "sp_shard_content" in precomputed:
+            return precomputed
+        active = [k for k in self._SEQUENCE_MAP if k in set(active_kwargs)]
+        prepared = {k: v for k, v in precomputed.items() if not isinstance(k, tuple)}
+        pe_by_mod = prepared.get("pe_by_mod", {})
+        sp_size = self._sequence_parallel_size()
+        shard_content = (
+            sp_size > 1
+            and prepared.get("text_lens") is None
+            and not getattr(self, "_is_cached", False)
+            and all(k in pe_by_mod and pe_by_mod[k].shape[1] % sp_size == 0 for k in active)
+        )
+        text_sharded = shard_content and prepared["ctx_emb"].shape[1] % sp_size == 0
+
+        def shard(t: Tensor) -> Tensor:
+            return sp_shard(t, dim=1, validate=False)
+
+        if shard_content:
+            prepared["pe_by_mod"] = {k: shard(v) if k in active else v for k, v in pe_by_mod.items()}
+            if "phase1_content_by_mod" in prepared:
+                prepared["phase1_content_by_mod"] = {k: shard(v) for k, v in prepared["phase1_content_by_mod"].items()}
+        if text_sharded:
+            prepared["ctx_emb"] = shard(prepared["ctx_emb"])
+            prepared["pe_ctx"] = shard(prepared["pe_ctx"])
+            prepared["mod_ctx"] = tuple(m if m.shape[1] == 1 else shard(m) for m in prepared["mod_ctx"])
+        prepared["sp_shard_content"] = shard_content
+        prepared["sp_text_sharded"] = text_sharded
+        return prepared
+
     def _vector_embedding(self, vector: Tensor, reference: Tensor) -> Tensor:
         """Embed pooled vector conditioning, or return zeros when the checkpoint omits it."""
         if self.vector_in is None:
@@ -1250,6 +1314,7 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
         mod_ctx=None,
         text_lens: tuple[int, ...] | None = None,
         static_cache: dict | None = None,
+        joint_text: bool = False,
     ):
         x_content = torch.cat([content_by_mod[k] for k in active_kwargs], dim=1)
         # The joint RoPE table and the single-stream modulation of static streams do not
@@ -1300,6 +1365,8 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
         if getattr(self, "_is_cached", False):
             if text_lens is not None:
                 raise NotImplementedError("Cache-DiT does not support padded CFG text")
+            if joint_text:
+                raise NotImplementedError("Cache-DiT does not support sequence-parallel joint text")
             # Cache-DiT temporarily replaces this stack with a Pattern_0
             # two-stream wrapper, so retain its established call contract.
             for i, block in enumerate(self.single_blocks):
@@ -1338,6 +1405,7 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
                         pag_strength=pag_strength,
                         kv_lens=kv_lens,
                         mod_index=mod_index,
+                        joint_text_len=T_ctx if joint_text else 0,
                     )
             split_idx = joint_states.shape[1] - T_ctx
             x_content = joint_states[:, :split_idx]
@@ -1440,6 +1508,26 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
         if not active_content:
             raise ValueError("Flux3 transformer requires at least one image stream")
 
+        text_lens = precomputed.get("text_lens") if precomputed is not None else None
+        sp_size = self._sequence_parallel_size()
+        if precomputed is not None:
+            if "sp_shard_content" not in precomputed:
+                key = ("prepared", tuple(active_content))
+                if key not in precomputed:
+                    precomputed[key] = self.prepare_static_conditioning(precomputed, active_content)
+                precomputed = precomputed[key]
+            shard_content = precomputed["sp_shard_content"]
+        else:
+            shard_content = (
+                sp_size > 1
+                and not getattr(self, "_is_cached", False)
+                and all(x_by_mod[k].shape[1] % sp_size == 0 for k in active_content)
+            )
+        if shard_content:
+            for k in active_content:
+                x_by_mod[k] = sp_shard(x_by_mod[k], dim=1, validate=False)
+                ids_by_mod[k] = sp_shard(ids_by_mod[k], dim=1, validate=False)
+
         # ── 2–3. Embed + RoPE ────────────────────────────────────────────────
         content_by_mod, ctx_emb, vec_by_mod, vec_ctx, pe_by_mod, pe_ctx, mod_ctx = self._embed_and_rope(
             ctx,
@@ -1467,6 +1555,15 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
             skip_content=(set(precomputed.get("phase1_content_by_mod", {})) if precomputed is not None else None),
         )
 
+        text_sharded = False
+        if shard_content:
+            if precomputed is not None:
+                text_sharded = precomputed["sp_text_sharded"]
+            elif ctx_emb.shape[1] % sp_size == 0:
+                ctx_emb = sp_shard(ctx_emb, dim=1, validate=False)
+                pe_ctx = sp_shard(pe_ctx, dim=1, validate=False)
+                text_sharded = True
+
         # ── 5. Phase 2: joint SingleStreamBlocks (active modalities only) ─────
         active_kwargs = [k for k in self._SEQUENCE_MAP if active_mods[k]]
         pag_layers_set: set[int] = set(pag_single_layers) if pag_single_layers else set()
@@ -1481,8 +1578,9 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
             pag_layers_set,
             pag_strength,
             mod_ctx=mod_ctx,
-            text_lens=precomputed.get("text_lens") if precomputed is not None else None,
+            text_lens=text_lens,
             static_cache=precomputed,
+            joint_text=shard_content and not text_sharded,
         )
 
         # ── 6. Phase 3: optional late ModeBlocks ─────────────────────────────
@@ -1507,7 +1605,8 @@ class Flux3Transformer2DModel(nn.Module, SupportsQuant):
             x_k = x_content[:, offset : offset + T]
             offset += T
             if mod_key in self.final_layer:
-                output[kwarg_name] = self.final_layer[mod_key](x_k, vec_by_mod[kwarg_name])
+                prediction = self.final_layer[mod_key](x_k, vec_by_mod[kwarg_name])
+                output[kwarg_name] = sp_gather(prediction, dim=1) if shard_content else prediction
 
         return output
 

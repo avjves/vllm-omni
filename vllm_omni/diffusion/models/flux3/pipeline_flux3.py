@@ -661,10 +661,11 @@ class Flux3Pipeline(
         # Branches whose text windows differ (e.g. a long prompt and an empty negative)
         # still share one B=2 forward: the shorter text is zero-padded and each sample
         # attends only to its own tokens, matching two B=1 forwards.
-        # Cache-DiT's two-stream wrapper has no per-sample attention lengths, so it keeps
-        # two B=1 forwards for unequal lengths.
+        # Cache-DiT's two-stream wrapper and sequence-parallel attention have no
+        # per-sample attention lengths, so they keep two B=1 forwards for unequal lengths.
         cache_dit = getattr(self.transformer, "_is_cached", False)
-        pad_cfg_text = self.batch_cfg and text_len_neg != text_len_pos and not cache_dit
+        sequence_parallel = self.od_config.parallel_config.sequence_parallel_size > 1
+        pad_cfg_text = self.batch_cfg and text_len_neg != text_len_pos and not cache_dit and not sequence_parallel
         batch_cfg = self.batch_cfg and (text_len_neg == text_len_pos or pad_cfg_text)
 
         use_cfg = guidance_scale != 1.0

@@ -687,6 +687,73 @@ class TestActiveInactiveModalities:
 
 
 @require_gpu
+def _fake_two_rank_shard(tensor, dim, validate=True):
+    return tensor.chunk(2, dim=dim)[0]
+
+
+@require_gpu
+class TestSequenceParallelPlan:
+    @pytest.fixture(scope="class")
+    @classmethod
+    def dit(cls):
+        dit = _make_tiny_dit().eval()
+        generator = torch.Generator(device=DEVICE).manual_seed(0)
+        with torch.no_grad():
+            for param in dit.parameters():
+                param.normal_(0.0, 0.02, generator=generator)
+        return dit
+
+    @staticmethod
+    def _precompute(dit, ctx_len, image_tokens):
+        ctx, ctx_ids, vector, ts_ctx, kwargs = _make_inputs(ctx_len=ctx_len, token_counts={"x_image": image_tokens})
+        precomputed = dit.precompute_static_conditioning(
+            ctx, ctx_ids, vector, ts_ctx, ids_by_mod={"x_image": kwargs["x_image_ids"]}
+        )
+        return precomputed, (ctx, ctx_ids, vector, ts_ctx, kwargs)
+
+    @staticmethod
+    def _prepare_on_two_ranks(dit, precomputed):
+        module = "vllm_omni.diffusion.models.flux3.flux3_transformer"
+        with (
+            mock.patch.object(Flux3Transformer2DModel, "_sequence_parallel_size", return_value=2),
+            mock.patch(f"{module}.sp_shard", side_effect=_fake_two_rank_shard),
+        ):
+            return dit.prepare_static_conditioning(precomputed, ["x_image"])
+
+    @pytest.mark.parametrize("ctx_len, text_sharded", [(4, True), (5, False)])
+    @torch.no_grad()
+    def test_prepare_shards_image_and_even_text(self, dit, ctx_len, text_sharded):
+        precomputed, _ = self._precompute(dit, ctx_len, image_tokens=8)
+        prepared = self._prepare_on_two_ranks(dit, precomputed)
+
+        local_ctx_len = ctx_len // 2 if text_sharded else ctx_len
+        assert prepared["sp_shard_content"] is True
+        assert prepared["sp_text_sharded"] is text_sharded
+        assert prepared["pe_by_mod"]["x_image"].shape[1] == 4
+        assert prepared["ctx_emb"].shape[1] == local_ctx_len
+        assert prepared["pe_ctx"].shape[1] == local_ctx_len
+
+    @torch.no_grad()
+    def test_prepare_keeps_full_sequence_when_image_does_not_split(self, dit):
+        precomputed, _ = self._precompute(dit, ctx_len=4, image_tokens=5)
+        prepared = self._prepare_on_two_ranks(dit, precomputed)
+
+        assert prepared["sp_shard_content"] is False
+        assert prepared["sp_text_sharded"] is False
+        assert prepared["pe_by_mod"]["x_image"].shape[1] == 5
+        assert prepared["ctx_emb"].shape[1] == 4
+
+    @torch.no_grad()
+    def test_forward_with_prepared_conditioning_matches_unprepared(self, dit):
+        precomputed, (ctx, ctx_ids, vector, ts_ctx, kwargs) = self._precompute(dit, ctx_len=4, image_tokens=8)
+        reference = dit(ctx, ctx_ids, vector, ts_ctx, precomputed=dict(precomputed), **kwargs)["x_image"]
+
+        prepared = dit.prepare_static_conditioning(precomputed, ["x_image"])
+        out = dit(ctx, ctx_ids, vector, ts_ctx, precomputed=prepared, **kwargs)["x_image"]
+
+        torch.testing.assert_close(out, reference)
+
+
 class TestPAG:
     @pytest.fixture(scope="class")
     @classmethod

@@ -9,7 +9,7 @@ The PR head is on current main, which needs vLLM 0.35, so the change was measure
 | run | revision | parallelism | GPUs busy |
 |---|---|---|---|
 | cfg2-u1 | `ccb8246ef` (upstream main; Flux3 has no sequence parallelism there) | CFG parallel 2, Ulysses 1 | 2 |
-| cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR (it differs only in the parity test) | CFG parallel 2, Ulysses 4 | 8 |
+| cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR whose Flux3 code is functionally the same as the PR head | CFG parallel 2, Ulysses 4 | 8 |
 
 ## Commands
 
@@ -41,4 +41,4 @@ The images show the same scene (PSNR 36.9 dB). The two runs split the attention 
 - `cfg2-u1.png`, `cfg2-u4.png`: the output images.
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 10 timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
-- `tests.txt`: `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py` at `d37d56a59` = `ccb8246ef` + this PR: 45 passed.
+- `tests.txt`: `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py` at `dceb8ea86` = `ccb8246ef` + this PR: 47 passed.

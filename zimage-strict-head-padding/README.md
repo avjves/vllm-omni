@@ -9,7 +9,7 @@ The PR head is on current main, which needs vLLM 0.35, so the change was measure
 | run | revision | Ulysses mode |
 |---|---|---|
 | uaa | `ccb8246ef` (upstream main) | `advanced_uaa` (strict mode rejects 30 heads on 8 GPUs at this revision) |
-| strict | `5b459e461` = `ccb8246ef` + this PR | strict (default) |
+| strict | `5b459e461` = `ccb8246ef` + an earlier revision of this PR (it also padded in `advanced_uaa` mode, which these runs do not use) | strict (default) |
 | strict-repeat | `5b459e461` | strict, repeated for the run-to-run noise floor |
 
 ## Commands
@@ -26,7 +26,7 @@ Platform-default attention (FLASH_ATTN), regional `torch.compile`. The denoise-g
 
 ## Results
 
-Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports. n=25 timed requests per run.
+Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests. n=25 timed requests per run.
 
 | run | server time, mean ± stdev (s) | median (s) | client wall time (s) | peak memory (MB) | delta (server time) |
 |---|---|---|---|---|---|
@@ -34,11 +34,11 @@ Time per request is the server's `stage_0_gen_ms`, with the client's wall time n
 | strict | 5.231 ± 0.032 | 5.243 | 5.252 ± 0.032 | 25652 | -14.5% |
 | strict-repeat | 5.226 ± 0.032 | 5.233 | 5.245 ± 0.032 | 25652 | -14.6% |
 
-The strict and strict-repeat images are byte-identical. The strict image against the uaa image: PSNR 28.7 dB, the same scene. Both modes give each GPU the same 4-head groups; in this configuration `advanced_uaa` all-gathers the local sequence lengths in every SP attention call (`_all_gather_int`, compile-disabled, with a host sync), which splits the compiled blocks, so the two modes run different compiled kernels.
+The strict and strict-repeat images are byte-identical. The strict image against the uaa image: PSNR 28.7 dB, the same scene. Both modes give each GPU the same 4-head groups; in this configuration `advanced_uaa` all-gathers the local sequence lengths in every SP attention call (`_all_gather_int`, compile-disabled, with a host sync), which splits the compiled blocks, so the two modes likely run different compiled kernels.
 
 ## Files
 
 - `uaa.png`, `strict.png`, `strict-repeat.png`: the output images.
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 25 timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
-- `tests.txt`: `test_z_image_strict_ulysses_parity.py` (2 GPUs), `test_z_image_ulysses_head_padding.py` and `test_zimage_tp_constraints.py` at `5b459e461`: 13 passed.
+- `tests.txt`: `test_z_image_strict_ulysses_parity.py` (2 GPUs), `test_z_image_ulysses_head_padding.py` and `test_zimage_tp_constraints.py` at `f176452cc` = `ccb8246ef` + this PR: 14 passed.

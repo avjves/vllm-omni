@@ -1,0 +1,42 @@
+2026-12-11 15:18:47,302 INFO Starting server: vllm-omni serve black-forest-labs/flux-3-image-klein-base --omni --port 8098 --cfg-parallel-size 2 --vae-patch-parallel-size 2 --stage-overrides '{"0":{"diffusion_use_graph":true}}'
+(APIServer pid=205423) ERROR 12-11 15:19:07 [repo_utils.py:126] Error parsing config for black-forest-labs/flux-3-image-klein-base: Unrecognized model in black-forest-labs/flux-3-image-klein-base. Should have a `model_type` key in its config.json., retrying 1 of 2
+(APIServer pid=205423) ERROR 12-11 15:19:09 [repo_utils.py:124] Error parsing config for black-forest-labs/flux-3-image-klein-base: Unrecognized model in black-forest-labs/flux-3-image-klein-base. Should have a `model_type` key in its config.json.
+(APIServer pid=205423) INFO 12-11 15:19:09 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_CFG0 pid=205774) WARNING 12-11 15:19:42 [graph.py:247] diffusion_use_graph=True is ignored: Flux3Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_CFG0 pid=205774) INFO 12-11 15:19:42 [compile.py:103] Regional compilation applied to 43 module(s) for repeated blocks ['_ModeBlock', '_SingleStreamBlock'].
+(DiffusionWorker_CFG1 pid=205775) WARNING 12-11 15:19:43 [graph.py:247] diffusion_use_graph=True is ignored: Flux3Pipeline does not support denoise graphs; running eager.
+(DiffusionWorker_CFG1 pid=205775) INFO 12-11 15:19:43 [compile.py:103] Regional compilation applied to 43 module(s) for repeated blocks ['_ModeBlock', '_SingleStreamBlock'].
+2026-12-11 15:20:32,744 INFO   Wall time:       15.380s
+2026-12-11 15:20:32,744 INFO   Stage durations: {"queue_wait_ms": 0.4778270376846194, "stage_0_gen_ms": 15331.290001049638}
+2026-12-11 15:20:32,744 INFO   Peak memory:     30424.0 MB
+2026-12-11 15:20:47,011 INFO   Wall time:       14.232s
+2026-12-11 15:20:47,011 INFO   Stage durations: {"queue_wait_ms": 0.6548840319737792, "stage_0_gen_ms": 14196.750198840164}
+2026-12-11 15:20:47,011 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:21:01,346 INFO   Wall time:       14.298s
+2026-12-11 15:21:01,346 INFO   Stage durations: {"queue_wait_ms": 0.4595300415530801, "stage_0_gen_ms": 14253.175769932568}
+2026-12-11 15:21:01,346 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:21:15,694 INFO   Wall time:       14.309s
+2026-12-11 15:21:15,694 INFO   Stage durations: {"queue_wait_ms": 0.41347008664160967, "stage_0_gen_ms": 14269.760921015404}
+2026-12-11 15:21:15,694 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:21:30,078 INFO   Wall time:       14.347s
+2026-12-11 15:21:30,078 INFO   Stage durations: {"queue_wait_ms": 0.45972003135830164, "stage_0_gen_ms": 14303.802398964763}
+2026-12-11 15:21:30,078 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:21:44,451 INFO   Wall time:       14.333s
+2026-12-11 15:21:44,451 INFO   Stage durations: {"queue_wait_ms": 0.40938309393823147, "stage_0_gen_ms": 14293.494659941643}
+2026-12-11 15:21:44,451 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:21:58,853 INFO   Wall time:       14.363s
+2026-12-11 15:21:58,853 INFO   Stage durations: {"queue_wait_ms": 0.41818711906671524, "stage_0_gen_ms": 14318.782900925726}
+2026-12-11 15:21:58,853 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:22:13,257 INFO   Wall time:       14.367s
+2026-12-11 15:22:13,257 INFO   Stage durations: {"queue_wait_ms": 0.5964650772511959, "stage_0_gen_ms": 14328.27352406457}
+2026-12-11 15:22:13,257 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:22:27,665 INFO   Wall time:       14.370s
+2026-12-11 15:22:27,665 INFO   Stage durations: {"queue_wait_ms": 0.410765060223639, "stage_0_gen_ms": 14324.095363961533}
+2026-12-11 15:22:27,665 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:22:42,085 INFO   Wall time:       14.382s
+2026-12-11 15:22:42,085 INFO   Stage durations: {"queue_wait_ms": 0.4296950064599514, "stage_0_gen_ms": 14341.802097042091}
+2026-12-11 15:22:42,085 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:22:56,488 INFO   Wall time:       14.367s
+2026-12-11 15:22:56,488 INFO   Stage durations: {"queue_wait_ms": 0.5437859799712896, "stage_0_gen_ms": 14321.721010026522}
+2026-12-11 15:22:56,488 INFO   Peak memory:     29964.0 MB
+2026-12-11 15:22:56,492 INFO Server command: vllm-omni serve black-forest-labs/flux-3-image-klein-base --omni --port 8098 --cfg-parallel-size 2 --vae-patch-parallel-size 2 --stage-overrides '{"0":{"diffusion_use_graph":true}}'

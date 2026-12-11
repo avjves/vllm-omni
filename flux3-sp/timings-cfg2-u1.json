@@ -1,0 +1,89 @@
+{
+ "run": "omni-prs/vllm-omni/2026-12-11/1715_b-k-up-base",
+ "code": "pr-bench@ccb8246ef0",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.4778270376846194,
+   "stage_0_gen_ms": 15331.290001049638
+  },
+  {
+   "queue_wait_ms": 0.6548840319737792,
+   "stage_0_gen_ms": 14196.750198840164
+  },
+  {
+   "queue_wait_ms": 0.4595300415530801,
+   "stage_0_gen_ms": 14253.175769932568
+  },
+  {
+   "queue_wait_ms": 0.41347008664160967,
+   "stage_0_gen_ms": 14269.760921015404
+  },
+  {
+   "queue_wait_ms": 0.45972003135830164,
+   "stage_0_gen_ms": 14303.802398964763
+  },
+  {
+   "queue_wait_ms": 0.40938309393823147,
+   "stage_0_gen_ms": 14293.494659941643
+  },
+  {
+   "queue_wait_ms": 0.41818711906671524,
+   "stage_0_gen_ms": 14318.782900925726
+  },
+  {
+   "queue_wait_ms": 0.5964650772511959,
+   "stage_0_gen_ms": 14328.27352406457
+  },
+  {
+   "queue_wait_ms": 0.410765060223639,
+   "stage_0_gen_ms": 14324.095363961533
+  },
+  {
+   "queue_wait_ms": 0.4296950064599514,
+   "stage_0_gen_ms": 14341.802097042091
+  },
+  {
+   "queue_wait_ms": 0.5437859799712896,
+   "stage_0_gen_ms": 14321.721010026522
+  }
+ ],
+ "peak_memory_mb": [
+  30424.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0
+ ],
+ "client_wall_seconds": [
+  15.38,
+  14.232,
+  14.298,
+  14.309,
+  14.347,
+  14.333,
+  14.363,
+  14.367,
+  14.37,
+  14.382,
+  14.367
+ ],
+ "timed_gen_seconds": [
+  14.196750198840164,
+  14.253175769932568,
+  14.269760921015404,
+  14.303802398964763,
+  14.293494659941643,
+  14.318782900925726,
+  14.32827352406457,
+  14.324095363961533,
+  14.341802097042091,
+  14.321721010026522
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "run": "omni-prs/vllm-omni/2026-12-11/1725_b-k-up-sp",
+ "code": "pr-bench@64698ecda6",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.37920998875051737,
+   "stage_0_gen_ms": 6277.678702026606
+  },
+  {
+   "queue_wait_ms": 0.35989005118608475,
+   "stage_0_gen_ms": 4967.896234011278
+  },
+  {
+   "queue_wait_ms": 0.3125389339402318,
+   "stage_0_gen_ms": 4995.070557110012
+  },
+  {
+   "queue_wait_ms": 0.3372450591996312,
+   "stage_0_gen_ms": 4982.421864871867
+  },
+  {
+   "queue_wait_ms": 0.42915402445942163,
+   "stage_0_gen_ms": 5004.2269880650565
+  },
+  {
+   "queue_wait_ms": 0.5107360193505883,
+   "stage_0_gen_ms": 4994.532068958506
+  },
+  {
+   "queue_wait_ms": 0.42258412577211857,
+   "stage_0_gen_ms": 5022.183456923813
+  },
+  {
+   "queue_wait_ms": 0.34241494722664356,
+   "stage_0_gen_ms": 5004.34593600221
+  },
+  {
+   "queue_wait_ms": 0.2655989956110716,
+   "stage_0_gen_ms": 5031.016343040392
+  },
+  {
+   "queue_wait_ms": 0.5045069847255945,
+   "stage_0_gen_ms": 5018.709312891588
+  },
+  {
+   "queue_wait_ms": 0.46885409392416477,
+   "stage_0_gen_ms": 5038.436027942225
+  }
+ ],
+ "peak_memory_mb": [
+  30384.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0,
+  27850.0
+ ],
+ "client_wall_seconds": [
+  6.324,
+  4.998,
+  5.038,
+  5.018,
+  5.047,
+  5.033,
+  5.063,
+  5.041,
+  5.07,
+  5.057,
+  5.081
+ ],
+ "timed_gen_seconds": [
+  4.967896234011278,
+  4.995070557110012,
+  4.982421864871867,
+  5.0042269880650565,
+  4.994532068958506,
+  5.022183456923813,
+  5.00434593600221,
+  5.031016343040392,
+  5.018709312891588,
+  5.038436027942225
+ ]
+}

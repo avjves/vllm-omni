@@ -1,6 +1,6 @@
-brr: queued as j2680 — position 2 of 3
-brr: still queued — position 1 of 2
-brr: got gpu 0,1 (job j2680) after 1m57s in the queue
+brr: queued as j2702 — position 2 of 2
+brr: still queued — position 1 of 1
+brr: got gpu 0,1 (job j2702) after 4m26s in the queue
 pytest exit=0
 tests/diffusion/distributed/test_flux2_sp_text_shard_parity.py::test_flux2_sp2_matches_one_rank[2-ulysses-6-True] PASSED [  4%]
 tests/diffusion/distributed/test_flux2_sp_text_shard_parity.py::test_flux2_sp2_matches_one_rank[2-ulysses-5-False] PASSED [  8%]
@@ -27,4 +27,4 @@ tests/diffusion/models/flux2/test_flux2_validation.py::test_forward_rejects_empt
 tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[16-16] PASSED [ 92%]
 tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[205-333] PASSED [ 96%]
 tests/diffusion/models/flux2/test_flux2_validation.py::test_check_inputs_accepts_nonempty_or_default_dimensions[None-None] PASSED [100%]
-================== 25 passed, 1 warning in 224.02s (0:03:44) ===================
+================== 25 passed, 1 warning in 292.72s (0:04:52) ===================

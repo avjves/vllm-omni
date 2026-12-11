@@ -20,7 +20,7 @@ vllm-omni serve black-forest-labs/FLUX.2-dev --omni --port 8098 --usp 8 --stage-
 VLLM_OMNI_PACKED_QKV=1 vllm-omni serve black-forest-labs/FLUX.2-dev --omni --port 8098 --usp 8 --stage-overrides '{"0":{"diffusion_use_graph":true}}' --diffusion-attention-config '{"default":{"backend":"AITER_QUANT_ATTN","aiter_quant":{"format":"bf16","kv_splits":"auto"}}}'
 
 # requests: 5 warm-up, then 25 timed
-curl -X POST http://localhost:8098/v1/images/edits -F "prompt=Add a cool hat to the cat" -F "size=1024x1024" -F "num_inference_steps=50" -F "guidance_scale=4.0" -F "seed=42" -F "image=@input-cat.png" -o out.png
+curl -s -X POST http://localhost:8098/v1/images/edits -F "prompt=Add a cool hat to the cat" -F "size=1024x1024" -F "num_inference_steps=50" -F "guidance_scale=4.0" -F "seed=42" -F "image=@input-cat.png" | jq -r '.data[0].b64_json' | base64 -d > out.png
 ```
 
 `torch.compile` (regional) is on in all runs. `diffusion_use_graph` has no effect on FLUX.2 at these revisions; the logs say so. The input image is 1024x704, so a request has 4,096 output-image tokens, 2,816 input-image tokens and 512 text tokens.
@@ -43,4 +43,4 @@ Image PSNR, after against before: 50.3 dB (fa), 45.1 dB (aiter). For scale, swap
 - `fa-*.png`, `aiter-*.png`: the output images. `input-cat.png`: the edit input.
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 25 timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
-- `tests.txt`: `test_flux2_sp_text_shard_parity.py` (2 GPUs, Ulysses 2 and Ring 2), `test_flux2_sp_text_shard.py` and `test_flux2_validation.py` at `8b9eed8b2` = `ccb8246ef` + this PR: 25 passed.
+- `tests.txt`: `test_flux2_sp_text_shard_parity.py` (2 GPUs, Ulysses 2 and Ring 2), `test_flux2_sp_text_shard.py` and `test_flux2_validation.py` at `1c610b104` = `ccb8246ef` + this PR: 25 passed.

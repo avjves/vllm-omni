@@ -10,7 +10,7 @@ The PR head is on current main, which needs vLLM 0.35, so the change was measure
 |---|---|---|---|
 | cfg2-u1 | `ccb8246ef` (upstream main; Flux3 does not shard the sequence there) | CFG parallel 2 | 2 |
 | cfg2-tp4 | `ccb8246ef` | CFG parallel 2, tensor parallel 4 | 8 |
-| cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR whose Flux3 code is functionally the same as the PR head | CFG parallel 2, Ulysses 4 | 8 |
+| cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR whose Flux3 code is functionally the same as the PR head for this request | CFG parallel 2, Ulysses 4 | 8 |
 
 cfg2-tp4 uses the 8 GPUs without sequence parallelism, as was possible before this PR; cfg2-u4 uses them with it.
 
@@ -49,4 +49,5 @@ The images show the same scene: PSNR 41.0 dB between cfg2-tp4 and cfg2-u4, 36.1 
 - `cfg2-u1.png`, `cfg2-tp4.png`, `cfg2-u4.png`: the output images (`cfg2-tp4.png` is losslessly recompressed; its pixels are those of the run output).
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 10 timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
-- `tests.txt`: at `3c3b6a098` = `ccb8246ef` + this PR, `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py`: 46 passed; then, with the GPUs hidden, the CPU tests of `test_flux3_pipeline.py`: 47 passed, 3 skipped.
+- `tests.txt`: at `40ab538fb` = `ccb8246ef` + this PR, `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py`: 50 passed; then, with the GPUs hidden, the CPU tests of `test_flux3_pipeline.py`: 47 passed, 3 skipped.
+- `pre-commit.txt`: the repository's pre-commit hooks on the files this PR changes, run at the PR head `db192b584`: all hooks pass.

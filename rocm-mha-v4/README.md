@@ -1,6 +1,6 @@
 # rocm-mha-v4 evidence
 
-Qwen-Image 2.1 text-to-image and MiniMax-H3 video generation on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Container `amdsiloai/pytorch-xdit-omni:v26.12-custom` (vLLM 0.34, torch 2.14.0+git4a9b2df, amdgpu driver 7.2.4).
+Qwen-Image 2.1 text-to-image and MiniMax-H3 video generation on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Software: vLLM 0.34.0, torch 2.14.0+git4a9b2df (ROCm), AITER `ea52533`, amdgpu driver 7.2.4.
 
 The PR head is on current main, which needs vLLM 0.35, so the PR's commits were tested and measured on upstream main from before the vLLM 0.35 upgrade: `906c7685b` = `ccb8246ef` + the 28 commits of this PR (the same patches, commit by commit).
 
@@ -37,12 +37,12 @@ curl -X POST http://localhost:8098/v1/videos/sync -F "prompt=A cat flying throug
 
 Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests.
 
-| run | server time, mean ± stdev (s) | median, min–max (s) | client wall time (s) | peak memory (MB) | delta (server time) |
+| run | server time, median (s) | min–max (s) | client wall time, median (s) | peak memory (MB) | delta (median server time) |
 |---|---|---|---|---|---|
-| qwen-fa (n=10) | 2.841 ± 0.016 | 2.841, 2.814–2.865 | 2.888 ± 0.016 | 121198 | |
-| qwen-mha (n=10) | 2.764 ± 0.011 | 2.767, 2.745–2.780 | 2.812 ± 0.011 | 121204 | -2.7% |
-| minimax-fa (n=5) | 30.523 ± 0.288 | 30.584, 30.088–30.815 | 30.531 ± 0.288 | 84976 | |
-| minimax-mha (n=5) | 28.051 ± 0.181 | 28.103, 27.777–28.229 | 28.060 ± 0.181 | 84952 | -8.1% |
+| qwen-fa (n=10) | 2.841 | 2.814–2.865 | 2.888 | 121198 |  |
+| qwen-mha (n=10) | 2.767 | 2.745–2.780 | 2.815 | 121204 | -2.6% |
+| minimax-fa (n=5) | 30.584 | 30.088–30.815 | 30.592 | 84976 |  |
+| minimax-mha (n=5) | 28.103 | 27.777–28.229 | 28.111 | 84952 | -8.1% |
 
 In both MiniMax-H3 runs the request time rises by about 2% from the first to the fifth timed request; request by request, AITER_MHA_V4 is 7.7% to 8.4% faster.
 

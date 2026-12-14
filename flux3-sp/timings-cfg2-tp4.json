@@ -1,0 +1,89 @@
+{
+ "run": "omni-prs/vllm-omni/2026-12-14/1111_b-k-up-tp4",
+ "code": "pr-bench@ccb8246ef0",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.333630945533514,
+   "stage_0_gen_ms": 8763.560922001489
+  },
+  {
+   "queue_wait_ms": 0.4796590656042099,
+   "stage_0_gen_ms": 7384.928186889738
+  },
+  {
+   "queue_wait_ms": 0.40633114986121655,
+   "stage_0_gen_ms": 7403.317754971795
+  },
+  {
+   "queue_wait_ms": 0.352399074472487,
+   "stage_0_gen_ms": 7389.035099884495
+  },
+  {
+   "queue_wait_ms": 0.3974071005359292,
+   "stage_0_gen_ms": 7413.5520939016715
+  },
+  {
+   "queue_wait_ms": 0.3996900049969554,
+   "stage_0_gen_ms": 7392.856284976006
+  },
+  {
+   "queue_wait_ms": 0.40567899122834206,
+   "stage_0_gen_ms": 7412.030118983239
+  },
+  {
+   "queue_wait_ms": 0.40645000990480185,
+   "stage_0_gen_ms": 7393.014963017777
+  },
+  {
+   "queue_wait_ms": 0.34429796505719423,
+   "stage_0_gen_ms": 7414.656811044551
+  },
+  {
+   "queue_wait_ms": 0.39251986891031265,
+   "stage_0_gen_ms": 7398.60384108033
+  },
+  {
+   "queue_wait_ms": 0.4263500450178981,
+   "stage_0_gen_ms": 7419.842894072644
+  }
+ ],
+ "peak_memory_mb": [
+  22902.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0,
+  22440.0
+ ],
+ "client_wall_seconds": [
+  8.81,
+  7.414,
+  7.444,
+  7.429,
+  7.459,
+  7.434,
+  7.459,
+  7.434,
+  7.462,
+  7.439,
+  7.46
+ ],
+ "timed_gen_seconds": [
+  7.384928186889738,
+  7.403317754971795,
+  7.389035099884495,
+  7.4135520939016715,
+  7.3928562849760056,
+  7.412030118983239,
+  7.393014963017777,
+  7.414656811044551,
+  7.39860384108033,
+  7.419842894072644
+ ]
+}

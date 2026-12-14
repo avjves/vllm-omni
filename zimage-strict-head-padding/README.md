@@ -1,6 +1,6 @@
 # zimage-strict-head-padding evidence
 
-Z-Image text-to-image with Ulysses 8 on 8x AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Container `amdsiloai/pytorch-xdit-omni:v26.12-custom` (vLLM 0.34, torch 2.14.0+git4a9b2df, amdgpu driver 7.2.4).
+Z-Image text-to-image with Ulysses 8 on 8x AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Software: vLLM 0.34.0, torch 2.14.0+git4a9b2df (ROCm), AITER `ea52533`, amdgpu driver 7.2.4.
 
 The PR head is on current main, which needs vLLM 0.35, so the change was measured as the same commit cherry-picked onto upstream main from before the vLLM 0.35 upgrade.
 
@@ -28,11 +28,11 @@ Platform-default attention (FLASH_ATTN), regional `torch.compile`. The denoise-g
 
 Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests. n=25 timed requests per run.
 
-| run | server time, mean ± stdev (s) | median (s) | client wall time (s) | peak memory (MB) | delta (server time) |
+| run | server time, median (s) | min–max (s) | client wall time, median (s) | peak memory (MB) | delta (median server time) |
 |---|---|---|---|---|---|
-| uaa | 6.117 ± 0.048 | 6.133 | 6.137 ± 0.048 | 25652 | |
-| strict | 5.231 ± 0.032 | 5.243 | 5.252 ± 0.032 | 25652 | -14.5% |
-| strict-repeat | 5.226 ± 0.032 | 5.233 | 5.245 ± 0.032 | 25652 | -14.6% |
+| uaa | 6.133 | 6.010–6.175 | 6.151 | 25652 |  |
+| strict | 5.243 | 5.154–5.269 | 5.263 | 25652 | -14.5% |
+| strict-repeat | 5.233 | 5.151–5.258 | 5.253 | 25652 | -14.7% |
 
 The strict and strict-repeat images are byte-identical. The strict image against the uaa image: PSNR 28.7 dB, the same scene. Both modes give each GPU the same 4-head groups; in this configuration `advanced_uaa` all-gathers the local sequence lengths in every SP attention call (`_all_gather_int`, compile-disabled, with a host sync), which splits the compiled blocks, so the two modes likely run different compiled kernels.
 

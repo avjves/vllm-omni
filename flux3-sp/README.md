@@ -2,7 +2,7 @@
 
 FLUX.3 Klein base text-to-image on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Software: vLLM 0.34.0, torch 2.14.0+git4a9b2df (ROCm), AITER `ea52533`, amdgpu driver 7.2.4.
 
-The PR head is on current main, which needs vLLM 0.35, so the change was measured as the same commit cherry-picked onto upstream main from before the vLLM 0.35 upgrade.
+The PR head is on current main, which needs vLLM 0.35, so the runs use upstream main from before the vLLM 0.35 upgrade (`ccb8246ef`): the change was measured as an earlier revision of this PR on it (see Runs) and tested as the PR head cherry-picked onto it.
 
 ## Runs
 
@@ -33,7 +33,7 @@ Platform-default attention (FLASH_ATTN), regional `torch.compile`. `--vae-patch-
 
 ## Results
 
-Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests. The denoising step rate is the median of the rates that the 50-step progress bars of the timed requests report. n=10 timed requests per run.
+Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests. The denoising step rate is the median of the rates on the final lines of the 50-step progress bars of the timed requests: each bar prints its final line twice (after the last step and when it closes), so each run has 20 values, the last 20 such lines in its log. n=10 timed requests per run.
 
 | run | server time, median (s) | min–max (s) | client wall time, median (s) | denoising step rate (it/s) | peak memory (MB) | delta against cfg2-tp4 (median server time) |
 |---|---|---|---|---|---|---|
@@ -52,6 +52,6 @@ The images show the same scene: PSNR 41.0 dB between cfg2-tp4 and cfg2-u4, 36.0 
 
 - `cfg2-u1.png`, `cfg2-tp4.png`, `cfg2-u4.png`, `cfg2-u4-base.png`: the output images (`cfg2-tp4.png` is losslessly recompressed; its pixels are those of the run output).
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the 10 timed requests.
-- `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
+- `log-*.txt`: server command, compile and graph messages, the final lines of the denoising progress bars and the per-request result lines, filtered from the full run logs.
 - `tests.txt`: at `412181f74` = `ccb8246ef` + this PR, `test_flux3_sp_parity.py` (2 GPUs) and `test_flux3_transformer.py`: 50 passed; then, with the GPUs hidden, the CPU tests of `test_flux3_pipeline.py`: 47 passed, 3 skipped.
 - `pre-commit.txt`: the repository's pre-commit hooks on the files this PR changes, run at the PR head `369843d8e`: all hooks pass.

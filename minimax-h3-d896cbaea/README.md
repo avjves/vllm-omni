@@ -2,7 +2,7 @@
 
 8x AMD Instinct MI355X, one node (vLLM 0.34.0, torch 2.13.0, HIP 7.18). All runs used the same command, node and GPUs.
 
-Run identities (run id, commit, GPUs, exact client command): `run-identity.txt`. The client is our benchmark script; the server command and request below are what it sends.
+The client is our benchmark script; the server command and request below are what it sends.
 
 Server (as logged): `vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-backend FLASH_ATTN`, without `--enforce-eager` (`torch.compile` on), environment `VLLM_OMNI_PACKED_QKV=1` on every run.
 
@@ -19,7 +19,7 @@ Request: text-to-video-and-audio, prompt "A cat flying through the universe on a
 
 The isolation variants are local commits on top of `d896cbaea`; their full diffs are `isolation-pad-rocm-aaba0f1c6.patch` and `isolation-qkv-views-33cd3d211.patch`.
 
-Repeat runs for run-to-run variation: `minimax-base-repeat.mp4` (upstream `4b1406c06`, one commit before `d896cbaea` and identical on this path) and `minimax-qknorm-repeat.mp4` (rocm-qknorm-rope rebased one commit earlier, same change); see `run-identity.txt`.
+Repeat runs for run-to-run variation: `minimax-base-repeat.mp4` (upstream `4b1406c06`, one commit before `d896cbaea` and identical on this path) and `minimax-qknorm-repeat.mp4` (rocm-qknorm-rope rebased one commit earlier, same change).
 
 `output-comparison.txt` has video PSNR and audio SNR/correlation for every pair, produced by `../tools/compare_outputs.py`. Run-to-run variation of this command is about 46 dB video PSNR and 19 to 21 dB audio SNR (correlation 0.994 to 0.996). packed-pad-segment, packed-qkv-kernels and both isolation variants are within that range (46.2 dB, 18.8 to 19.5 dB). rocm-qknorm-rope gives 25.3 dB video PSNR and 12.8 dB audio SNR (correlation 0.974) against the base, while two runs of it agree with each other like two base runs do (46.1 dB, 20.9 dB).
 

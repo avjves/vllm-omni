@@ -52,9 +52,14 @@ Output comparison:
 - MiniMax-H3, frames 0, 40, 80 and 120: FLASH_ATTN against AITER_MHA_V4 gives 24.9, 22.8, 23.0 and 20.6 dB. For scale, the same FLASH_ATTN kernel with and without `torch.compile` (`minimax-fa` against `minimax-fa-eager`), a rounding-only change, gives 23.3, 23.1, 23.0 and 20.2 dB on the same frames. The videos show the same scene and motion.
 - Earlier runs on an earlier revision of these commits (backend name `AITER_QUANT_ATTN`, the same `bf16` format, and the packed Ulysses exchange) gave frames identical to `minimax-fa` and `minimax-mha`, so each backend reproduces its output and the difference between them is the kernels' rounding, not run-to-run noise.
 
+## Operand formats
+
+`format_check.py` runs the backend once in every operand format that gfx950 supports, on random bf16 q/k/v of shape (1, 4096, 8, 128), non-causal, and compares each output with fp32 SDPA (`format_check.txt`, one GPU, `906c7685b`). Every format runs and gives finite output, and the error grows as the operand precision drops: cosine similarity 0.999997 for `bf16`, 0.998 to 0.999 for `fp8`, `i8fp8`, `mxfp8`, `mxfp6` and `f8f6`, 0.992 for `f6f4` and 0.979 for `mxfp4`. Random inputs without structure are a hard case for low-bit formats; this check shows that each format runs, not its quality on a model.
+
 ## Files
 
 - `qwen-*.png`, `minimax-*.mp4`: the outputs.
 - `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the timed requests.
 - `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
+- `format_check.py`, `format_check.txt`: the per-format check and its output.
 - `tests.txt`: `test_aiter_mha_v4.py`, `test_aiter_mha_v4_masks.py` (1 GPU) and the two auto-pad tests in `test_attention_sp.py` at `906c7685b`: 65 passed.

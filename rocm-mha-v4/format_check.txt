@@ -1,0 +1,9 @@
+arch gfx950, q/k/v (1, 4096, 8, 128) bf16, non-causal
+bf16   finite=True relative_rms_error=0.0023 cosine=0.999997 max_abs_error=0.0005
+fp8    finite=True relative_rms_error=0.0670 cosine=0.998073 max_abs_error=0.0252
+i8fp8  finite=True relative_rms_error=0.0442 cosine=0.999025 max_abs_error=0.0146
+mxfp8  finite=True relative_rms_error=0.0562 cosine=0.998422 max_abs_error=0.0152
+mxfp4  finite=True relative_rms_error=0.2030 cosine=0.979216 max_abs_error=0.0657
+mxfp6  finite=True relative_rms_error=0.0579 cosine=0.998324 max_abs_error=0.0147
+f6f4   finite=True relative_rms_error=0.1277 cosine=0.991811 max_abs_error=0.0293
+f8f6   finite=True relative_rms_error=0.0715 cosine=0.997762 max_abs_error=0.0230

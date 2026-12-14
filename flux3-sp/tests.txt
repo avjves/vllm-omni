@@ -49,7 +49,7 @@ tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_layer_
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_empty_list_does_not_crash PASSED [ 96%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_empty_returns_empty_set PASSED [ 98%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_direct_param PASSED [100%]
-================== 50 passed, 2 warnings in 189.19s (0:03:09) ==================
+================== 50 passed, 2 warnings in 186.93s (0:03:06) ==================
 cpu pytest exit=0
 tests/diffusion/models/flux3/test_flux3_pipeline.py::test_postprocess_labels_flux3_image_output PASSED [  2%]
 tests/diffusion/models/flux3/test_flux3_pipeline.py::test_ffn_tp_preserves_gate_up_pairs[_ModeBlock] PASSED [  4%]
@@ -101,4 +101,4 @@ tests/diffusion/models/flux3/test_flux3_pipeline.py::TestForwardContract::test_u
 tests/diffusion/models/flux3/test_flux3_pipeline.py::TestForwardE2E::test_forward_output_contract[t2i] SKIPPED [ 96%]
 tests/diffusion/models/flux3/test_flux3_pipeline.py::TestForwardE2E::test_forward_output_contract[i2i] SKIPPED [ 98%]
 tests/diffusion/models/flux3/test_flux3_pipeline.py::TestForwardE2E::test_forward_deterministic SKIPPED [100%]
-======================== 47 passed, 3 skipped in 3.90s =========================
+======================== 47 passed, 3 skipped in 3.58s =========================

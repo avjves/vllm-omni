@@ -1,0 +1,88 @@
+{
+ "code": "ccb8246ef0",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.42075198143720627,
+   "stage_0_gen_ms": 37207.169360946864
+  },
+  {
+   "queue_wait_ms": 0.36867393646389246,
+   "stage_0_gen_ms": 36224.94283504784
+  },
+  {
+   "queue_wait_ms": 0.7158940425142646,
+   "stage_0_gen_ms": 36474.089313996956
+  },
+  {
+   "queue_wait_ms": 0.5191579693928361,
+   "stage_0_gen_ms": 36570.448918035254
+  },
+  {
+   "queue_wait_ms": 0.4086839035153389,
+   "stage_0_gen_ms": 36663.02711411845
+  },
+  {
+   "queue_wait_ms": 0.33172802068293095,
+   "stage_0_gen_ms": 36643.16294295713
+  },
+  {
+   "queue_wait_ms": 0.32220385037362576,
+   "stage_0_gen_ms": 36583.30471999943
+  },
+  {
+   "queue_wait_ms": 0.34518702886998653,
+   "stage_0_gen_ms": 36536.80765000172
+  },
+  {
+   "queue_wait_ms": 0.37643592804670334,
+   "stage_0_gen_ms": 36617.83334903885
+  },
+  {
+   "queue_wait_ms": 0.3058590227738023,
+   "stage_0_gen_ms": 36699.918019003235
+  },
+  {
+   "queue_wait_ms": 0.49450306687504053,
+   "stage_0_gen_ms": 36797.43356502149
+  }
+ ],
+ "peak_memory_mb": [
+  30424.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0,
+  29964.0
+ ],
+ "client_wall_seconds": [
+  37.257,
+  36.256,
+  36.518,
+  36.61,
+  36.706,
+  36.687,
+  36.626,
+  36.575,
+  36.66,
+  36.739,
+  36.84
+ ],
+ "timed_gen_seconds": [
+  36.22494283504784,
+  36.474089313996956,
+  36.570448918035254,
+  36.66302711411845,
+  36.64316294295713,
+  36.58330471999943,
+  36.53680765000172,
+  36.61783334903885,
+  36.699918019003235,
+  36.79743356502149
+ ]
+}

@@ -1,0 +1,29 @@
+2026-12-11 16:59:47,855 INFO Starting server: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-backend FLASH_ATTN
+(APIServer pid=253688) INFO 12-11 17:00:08 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP0 pid=254039) INFO 12-11 17:01:54 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP3 pid=254042) INFO 12-11 17:01:54 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP1 pid=254040) INFO 12-11 17:01:54 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP5 pid=254044) INFO 12-11 17:01:55 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP2 pid=254041) INFO 12-11 17:01:55 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP4 pid=254043) INFO 12-11 17:01:55 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP7 pid=254046) INFO 12-11 17:01:55 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP6 pid=254045) INFO 12-11 17:01:55 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+2026-12-11 17:02:42,553 INFO   Wall time:       44.666s
+2026-12-11 17:02:42,553 INFO   Stage durations: {"queue_wait_ms": 0.4737901035696268, "stage_0_gen_ms": 44646.48862602189}
+2026-12-11 17:02:42,553 INFO   Peak memory:     84824.000 MB
+2026-12-11 17:03:12,651 INFO   Wall time:       30.097s
+2026-12-11 17:03:12,651 INFO   Stage durations: {"queue_wait_ms": 0.4827239317819476, "stage_0_gen_ms": 30088.366945041344}
+2026-12-11 17:03:12,651 INFO   Peak memory:     84976.000 MB
+2026-12-11 17:03:43,064 INFO   Wall time:       30.413s
+2026-12-11 17:03:43,064 INFO   Stage durations: {"queue_wait_ms": 0.3285730490460992, "stage_0_gen_ms": 30404.575096908957}
+2026-12-11 17:03:43,064 INFO   Peak memory:     84976.000 MB
+2026-12-11 17:04:13,657 INFO   Wall time:       30.592s
+2026-12-11 17:04:13,657 INFO   Stage durations: {"queue_wait_ms": 0.3282320685684681, "stage_0_gen_ms": 30583.79092696123}
+2026-12-11 17:04:13,657 INFO   Peak memory:     84976.000 MB
+2026-12-11 17:04:44,388 INFO   Wall time:       30.730s
+2026-12-11 17:04:44,388 INFO   Stage durations: {"queue_wait_ms": 0.5363650852814317, "stage_0_gen_ms": 30721.999634988606}
+2026-12-11 17:04:44,388 INFO   Peak memory:     84976.000 MB
+2026-12-11 17:05:15,212 INFO   Wall time:       30.823s
+2026-12-11 17:05:15,212 INFO   Stage durations: {"queue_wait_ms": 0.37734699435532093, "stage_0_gen_ms": 30814.699885086156}
+2026-12-11 17:05:15,212 INFO   Peak memory:     84976.000 MB
+2026-12-11 17:05:15,212 INFO Server command: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-backend FLASH_ATTN

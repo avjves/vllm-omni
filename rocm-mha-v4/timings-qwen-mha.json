@@ -1,0 +1,95 @@
+{
+ "run": "omni-prs/vllm-omni/2026-12-11/1858_b-q-up-mha",
+ "code": "pr-bench@906c7685bb",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.567080918699503,
+   "stage_0_gen_ms": 3191.5483840275556
+  },
+  {
+   "queue_wait_ms": 0.6347729358822107,
+   "stage_0_gen_ms": 3118.14445303753
+  },
+  {
+   "queue_wait_ms": 0.5390499718487263,
+   "stage_0_gen_ms": 2767.8685429273173
+  },
+  {
+   "queue_wait_ms": 0.42840291280299425,
+   "stage_0_gen_ms": 2745.3247000230476
+  },
+  {
+   "queue_wait_ms": 0.4433050053194165,
+   "stage_0_gen_ms": 2751.6304940218106
+  },
+  {
+   "queue_wait_ms": 0.32607896719127893,
+   "stage_0_gen_ms": 2780.071247019805
+  },
+  {
+   "queue_wait_ms": 0.41747791692614555,
+   "stage_0_gen_ms": 2754.0667690336704
+  },
+  {
+   "queue_wait_ms": 0.4253980005159974,
+   "stage_0_gen_ms": 2760.832082014531
+  },
+  {
+   "queue_wait_ms": 0.35890901926904917,
+   "stage_0_gen_ms": 2772.4100089399144
+  },
+  {
+   "queue_wait_ms": 0.40486804209649563,
+   "stage_0_gen_ms": 2766.327830031514
+  },
+  {
+   "queue_wait_ms": 0.4010710399597883,
+   "stage_0_gen_ms": 2773.3836399856955
+  },
+  {
+   "queue_wait_ms": 0.4247570177540183,
+   "stage_0_gen_ms": 2767.29755604174
+  }
+ ],
+ "peak_memory_mb": [
+  117104.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0,
+  121204.0
+ ],
+ "client_wall_seconds": [
+  3.258,
+  3.159,
+  2.816,
+  2.793,
+  2.798,
+  2.829,
+  2.804,
+  2.809,
+  2.82,
+  2.815,
+  2.821,
+  2.815
+ ],
+ "timed_gen_seconds": [
+  2.7678685429273173,
+  2.7453247000230476,
+  2.7516304940218106,
+  2.780071247019805,
+  2.7540667690336704,
+  2.760832082014531,
+  2.7724100089399144,
+  2.766327830031514,
+  2.7733836399856955,
+  2.76729755604174
+ ]
+}

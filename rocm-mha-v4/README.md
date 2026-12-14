@@ -1,0 +1,60 @@
+# rocm-mha-v4 evidence
+
+Qwen-Image 2.1 text-to-image and MiniMax-H3 video generation on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Container `amdsiloai/pytorch-xdit-omni:v26.12-custom` (vLLM 0.34, torch 2.14.0+git4a9b2df, amdgpu driver 7.2.4).
+
+The PR head is on current main, which needs vLLM 0.35, so the PR's commits were tested and measured on upstream main from before the vLLM 0.35 upgrade: `906c7685b` = `ccb8246ef` + the 28 commits of this PR (the same patches, commit by commit).
+
+## Runs
+
+All runs use `906c7685b`, Ulysses 8 and regional `torch.compile`; only the attention backend differs within each pair.
+
+| run | model | attention backend |
+|---|---|---|
+| qwen-fa | Qwen-Image 2.1 | FLASH_ATTN (platform default) |
+| qwen-mha | Qwen-Image 2.1 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
+| minimax-fa | MiniMax-H3 | FLASH_ATTN (platform default) |
+| minimax-mha | MiniMax-H3 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
+| minimax-fa-eager | MiniMax-H3 | FLASH_ATTN with `--enforce-eager` (sensitivity reference, 1 request) |
+
+## Commands
+
+```bash
+# Qwen-Image 2.1
+vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-backend FLASH_ATTN
+vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+# requests: 2 warm-up, then 10 timed
+curl -X POST http://localhost:8098/v1/images/generations -H "Content-Type: application/json" -d '{"prompt": "A cat holding a sign that says hello world", "size": "2048x2048", "num_inference_steps": 40, "guidance_scale": 1.0, "seed": 42}'
+
+# MiniMax-H3
+vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-backend FLASH_ATTN
+vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+# minimax-fa-eager: the FLASH_ATTN command with --enforce-eager
+# requests: 1 warm-up, then 5 timed (minimax-fa-eager: 1 request)
+curl -X POST http://localhost:8098/v1/videos/sync -F "prompt=A cat flying through the universe on a broom, playing rap music from his boombox" -F "height=768" -F "width=1344" -F "num_frames=124" -F "fps=24" -F "aspect_ratio=16:9" -F "num_inference_steps=50" -F "seed=42" -F 'extra_params={"task": "t2va"}' -o out.mp4
+```
+
+## Results
+
+Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests.
+
+| run | server time, mean ± stdev (s) | median, min–max (s) | client wall time (s) | peak memory (MB) | delta (server time) |
+|---|---|---|---|---|---|
+| qwen-fa (n=10) | 2.841 ± 0.016 | 2.841, 2.814–2.865 | 2.888 ± 0.016 | 121198 | |
+| qwen-mha (n=10) | 2.764 ± 0.011 | 2.767, 2.745–2.780 | 2.812 ± 0.011 | 121204 | -2.7% |
+| minimax-fa (n=5) | 30.523 ± 0.288 | 30.584, 30.088–30.815 | 30.531 ± 0.288 | 84976 | |
+| minimax-mha (n=5) | 28.051 ± 0.181 | 28.103, 27.777–28.229 | 28.060 ± 0.181 | 84952 | -8.1% |
+
+In both MiniMax-H3 runs the request time rises by about 2% from the first to the fifth timed request; request by request, AITER_MHA_V4 is 7.7% to 8.4% faster.
+
+Output comparison:
+
+- Qwen-Image 2.1: PSNR 42.9 dB between `qwen-fa.png` and `qwen-mha.png`.
+- MiniMax-H3, frames 0, 40, 80 and 120: FLASH_ATTN against AITER_MHA_V4 gives 24.9, 22.8, 23.0 and 20.6 dB. For scale, the same FLASH_ATTN kernel with and without `torch.compile` (`minimax-fa` against `minimax-fa-eager`), a rounding-only change, gives 23.3, 23.1, 23.0 and 20.2 dB on the same frames. The videos show the same scene and motion.
+- Earlier runs on an earlier revision of these commits (backend name `AITER_QUANT_ATTN`, the same `bf16` format, and the packed Ulysses exchange) gave frames identical to `minimax-fa` and `minimax-mha`, so each backend reproduces its output and the difference between them is the kernels' rounding, not run-to-run noise.
+
+## Files
+
+- `qwen-*.png`, `minimax-*.mp4`: the outputs.
+- `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the timed requests.
+- `log-*.txt`: server command, compile and graph messages, and the per-request result lines, filtered from the full run logs.
+- `tests.txt`: `test_aiter_mha_v4.py`, `test_aiter_mha_v4_masks.py` (1 GPU) and the two auto-pad tests in `test_attention_sp.py` at `906c7685b`: 65 passed.

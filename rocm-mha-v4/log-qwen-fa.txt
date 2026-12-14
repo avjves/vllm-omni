@@ -1,0 +1,56 @@
+2026-12-11 16:53:02,921 INFO Starting server: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-backend FLASH_ATTN
+(APIServer pid=231658) INFO 12-11 16:53:24 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP6 pid=232040) INFO 12-11 16:54:46 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP6 pid=232040) INFO 12-11 16:54:46 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP1 pid=232035) INFO 12-11 16:54:46 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP1 pid=232035) INFO 12-11 16:54:46 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP0 pid=232034) INFO 12-11 16:54:46 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP0 pid=232034) INFO 12-11 16:54:46 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP3 pid=232037) INFO 12-11 16:54:46 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP2 pid=232036) INFO 12-11 16:54:46 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP3 pid=232037) INFO 12-11 16:54:46 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP5 pid=232039) INFO 12-11 16:54:47 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP2 pid=232036) INFO 12-11 16:54:47 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP5 pid=232039) INFO 12-11 16:54:47 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP4 pid=232038) INFO 12-11 16:54:47 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP4 pid=232038) INFO 12-11 16:54:47 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP7 pid=232041) INFO 12-11 16:54:47 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP7 pid=232041) INFO 12-11 16:54:47 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP0 pid=232034) WARNING 12-11 16:55:10 [decode_graph.py:276] Qwen-Image-2.1 CUDA graph decode disabled: sequence/ring parallelism changes decode shapes per rank. Falling back to eager decode.
+2026-12-11 16:55:33,299 INFO   Wall time:       5.297s
+2026-12-11 16:55:33,299 INFO   Stage durations: {"queue_wait_ms": 0.5020139506086707, "stage_0_gen_ms": 5235.946553060785}
+2026-12-11 16:55:33,299 INFO   Peak memory:     117098.0 MB
+2026-12-11 16:55:36,198 INFO   Wall time:       2.852s
+2026-12-11 16:55:36,198 INFO   Stage durations: {"queue_wait_ms": 0.48165314365178347, "stage_0_gen_ms": 2809.7313499310985}
+2026-12-11 16:55:36,198 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:39,130 INFO   Wall time:       2.884s
+2026-12-11 16:55:39,130 INFO   Stage durations: {"queue_wait_ms": 0.5247170338407159, "stage_0_gen_ms": 2834.8711379803717}
+2026-12-11 16:55:39,130 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:42,040 INFO   Wall time:       2.861s
+2026-12-11 16:55:42,040 INFO   Stage durations: {"queue_wait_ms": 0.41119696106761694, "stage_0_gen_ms": 2813.926555099897}
+2026-12-11 16:55:42,040 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:44,982 INFO   Wall time:       2.893s
+2026-12-11 16:55:44,982 INFO   Stage durations: {"queue_wait_ms": 0.43640483636409044, "stage_0_gen_ms": 2846.0305260960013}
+2026-12-11 16:55:44,982 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:47,898 INFO   Wall time:       2.868s
+2026-12-11 16:55:47,898 INFO   Stage durations: {"queue_wait_ms": 0.5410219309851527, "stage_0_gen_ms": 2823.0004740180448}
+2026-12-11 16:55:47,898 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:50,828 INFO   Wall time:       2.882s
+2026-12-11 16:55:50,828 INFO   Stage durations: {"queue_wait_ms": 0.4124589031562209, "stage_0_gen_ms": 2833.0270800506696}
+2026-12-11 16:55:50,828 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:53,788 INFO   Wall time:       2.911s
+2026-12-11 16:55:53,788 INFO   Stage durations: {"queue_wait_ms": 0.4251169739291072, "stage_0_gen_ms": 2864.252593019046}
+2026-12-11 16:55:53,788 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:56,719 INFO   Wall time:       2.882s
+2026-12-11 16:55:56,719 INFO   Stage durations: {"queue_wait_ms": 0.38637896068394184, "stage_0_gen_ms": 2836.409786948934}
+2026-12-11 16:55:56,719 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:55:59,679 INFO   Wall time:       2.912s
+2026-12-11 16:55:59,679 INFO   Stage durations: {"queue_wait_ms": 0.4253978841006756, "stage_0_gen_ms": 2865.2803760487586}
+2026-12-11 16:55:59,679 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:56:02,625 INFO   Wall time:       2.895s
+2026-12-11 16:56:02,625 INFO   Stage durations: {"queue_wait_ms": 0.49688597209751606, "stage_0_gen_ms": 2846.4818430365995}
+2026-12-11 16:56:02,625 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:56:05,567 INFO   Wall time:       2.895s
+2026-12-11 16:56:05,567 INFO   Stage durations: {"queue_wait_ms": 0.42873306665569544, "stage_0_gen_ms": 2849.0131329745054}
+2026-12-11 16:56:05,567 INFO   Peak memory:     121198.0 MB
+2026-12-11 16:56:05,571 INFO Server command: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-backend FLASH_ATTN

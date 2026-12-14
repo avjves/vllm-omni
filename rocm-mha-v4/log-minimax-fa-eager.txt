@@ -1,0 +1,6 @@
+2026-12-11 17:17:17,937 INFO Starting server: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --enforce-eager --diffusion-attention-backend FLASH_ATTN
+(APIServer pid=267676) INFO 12-11 17:17:39 [multiproc_executor.py:352] Starting server...
+2026-12-11 17:20:15,614 INFO   Wall time:       42.645s
+2026-12-11 17:20:15,614 INFO   Stage durations: {"queue_wait_ms": 0.516916043125093, "stage_0_gen_ms": 42621.81529891677}
+2026-12-11 17:20:15,614 INFO   Peak memory:     84824.000 MB
+2026-12-11 17:20:15,614 INFO Server command: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --enforce-eager --diffusion-attention-backend FLASH_ATTN

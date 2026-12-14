@@ -12,7 +12,7 @@ The PR head is on current main, which needs vLLM 0.35, so the change was measure
 | cfg2-tp4 | `ccb8246ef` | CFG parallel 2, tensor parallel 4 | 8 |
 | cfg2-u4 | `64698ecda` = `ccb8246ef` + an earlier revision of this PR whose Flux3 code is functionally the same as the PR head | CFG parallel 2, Ulysses 4 | 8 |
 
-cfg2-tp4 is the fastest 8-GPU setup before this PR; cfg2-u4 is the 8-GPU setup with it.
+cfg2-tp4 uses the 8 GPUs without sequence parallelism, as was possible before this PR; cfg2-u4 uses them with it.
 
 ## Commands
 

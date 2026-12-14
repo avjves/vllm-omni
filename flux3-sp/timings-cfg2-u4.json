@@ -1,6 +1,5 @@
 {
- "run": "omni-prs/vllm-omni/2026-12-11/1725_b-k-up-sp",
- "code": "pr-bench@64698ecda6",
+ "code": "64698ecda6",
  "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
  "stage_durations_ms": [
   {

@@ -45,7 +45,7 @@ tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_layer_
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestPAG::test_pag_empty_list_does_not_crash PASSED [ 95%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_empty_returns_empty_set PASSED [ 97%]
 tests/diffusion/models/flux3/test_flux3_transformer.py::TestLoadWeights::test_load_weights_direct_param PASSED [100%]
-================== 46 passed, 2 warnings in 184.17s (0:03:04) ==================
+================== 46 passed, 2 warnings in 190.77s (0:03:10) ==================
 cpu pytest exit=0
 tests/diffusion/models/flux3/test_flux3_pipeline.py::test_postprocess_labels_flux3_image_output PASSED [  2%]
 tests/diffusion/models/flux3/test_flux3_pipeline.py::test_ffn_tp_preserves_gate_up_pairs[_ModeBlock] PASSED [  4%]

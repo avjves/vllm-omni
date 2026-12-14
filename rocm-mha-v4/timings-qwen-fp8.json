@@ -1,0 +1,94 @@
+{
+ "code": "366ceaeeff",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.4683330189436674,
+   "stage_0_gen_ms": 2655.6483280146495
+  },
+  {
+   "queue_wait_ms": 0.42816309724003077,
+   "stage_0_gen_ms": 3003.4469689708203
+  },
+  {
+   "queue_wait_ms": 0.6151930429041386,
+   "stage_0_gen_ms": 2425.8327099960297
+  },
+  {
+   "queue_wait_ms": 0.488703022710979,
+   "stage_0_gen_ms": 2396.320630912669
+  },
+  {
+   "queue_wait_ms": 0.5121181020513177,
+   "stage_0_gen_ms": 2390.30772598926
+  },
+  {
+   "queue_wait_ms": 2.8098359471186996,
+   "stage_0_gen_ms": 2420.6491911318153
+  },
+  {
+   "queue_wait_ms": 0.46942499466240406,
+   "stage_0_gen_ms": 2398.382232990116
+  },
+  {
+   "queue_wait_ms": 0.5996499676257372,
+   "stage_0_gen_ms": 2396.4537190040573
+  },
+  {
+   "queue_wait_ms": 0.3120290348306298,
+   "stage_0_gen_ms": 2403.604199877009
+  },
+  {
+   "queue_wait_ms": 0.28809206560254097,
+   "stage_0_gen_ms": 2403.8169998675585
+  },
+  {
+   "queue_wait_ms": 0.44359604362398386,
+   "stage_0_gen_ms": 2403.9381409529597
+  },
+  {
+   "queue_wait_ms": 1.0403409833088517,
+   "stage_0_gen_ms": 2400.993974064477
+  }
+ ],
+ "peak_memory_mb": [
+  117096.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0,
+  121196.0
+ ],
+ "client_wall_seconds": [
+  2.713,
+  3.046,
+  2.472,
+  2.445,
+  2.435,
+  2.469,
+  2.444,
+  2.441,
+  2.451,
+  2.451,
+  2.45,
+  2.448
+ ],
+ "timed_gen_seconds": [
+  2.4258327099960297,
+  2.396320630912669,
+  2.39030772598926,
+  2.4206491911318153,
+  2.398382232990116,
+  2.3964537190040573,
+  2.403604199877009,
+  2.4038169998675585,
+  2.4039381409529597,
+  2.400993974064477
+ ]
+}

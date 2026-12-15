@@ -1,0 +1,53 @@
+{
+ "code": "906c7685bb",
+ "note": "stage_durations_ms, peak_memory_mb and client_wall_seconds list every request, warm-up requests first; the timed requests are the last len(timed_gen_seconds). timed_gen_seconds is the server's stage_0_gen_ms of the timed requests, in seconds, as the benchmark client recorded it. client_wall_seconds is the client's wall time per request.",
+ "stage_durations_ms": [
+  {
+   "queue_wait_ms": 0.3772570053115487,
+   "stage_0_gen_ms": 42462.606273940764
+  },
+  {
+   "queue_wait_ms": 0.531338038854301,
+   "stage_0_gen_ms": 27776.62091096863
+  },
+  {
+   "queue_wait_ms": 0.32801099587231874,
+   "stage_0_gen_ms": 27975.109445978887
+  },
+  {
+   "queue_wait_ms": 0.3523089690133929,
+   "stage_0_gen_ms": 28102.64131904114
+  },
+  {
+   "queue_wait_ms": 0.31744700390845537,
+   "stage_0_gen_ms": 28173.84318599943
+  },
+  {
+   "queue_wait_ms": 0.3604409284889698,
+   "stage_0_gen_ms": 28229.266383103095
+  }
+ ],
+ "peak_memory_mb": [
+  84824.0,
+  84952.0,
+  84952.0,
+  84952.0,
+  84952.0,
+  84952.0
+ ],
+ "client_wall_seconds": [
+  42.482,
+  27.785,
+  27.983,
+  28.111,
+  28.182,
+  28.237
+ ],
+ "timed_gen_seconds": [
+  27.77662091096863,
+  27.975109445978887,
+  28.10264131904114,
+  28.17384318599943,
+  28.229266383103095
+ ]
+}

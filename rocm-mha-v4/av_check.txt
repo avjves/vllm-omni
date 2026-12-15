@@ -1,0 +1,17 @@
+$ python3 av_check.py minimax-fa=minimax-fa.mp4 minimax-mha=minimax-mha.mp4 minimax-fa-eager=minimax-fa-eager.mp4 minimax-fa-earlier=minimax-fa-earlier.mp4
+minimax-fa: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-mha: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-fa-eager: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-fa-earlier: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-fa vs minimax-mha, video: 124 frames, PSNR mean 22.8 dB over the 124 frames that differ, minimum 20.0 dB (frame 123); frames 0/40/80/120: 24.9, 22.8, 23.0, 20.6 dB
+minimax-fa vs minimax-mha, audio: 165888 samples x 2 channels at 32000 Hz, SNR 9.45 dB, relative L2 0.337, cosine 0.9421, best lag 0 samples (0.0 ms, correlation 0.9485)
+minimax-fa vs minimax-fa-eager, video: 124 frames, PSNR mean 22.6 dB over the 124 frames that differ, minimum 19.2 dB (frame 123); frames 0/40/80/120: 23.3, 23.1, 23.0, 20.2 dB
+minimax-fa vs minimax-fa-eager, audio: 165888 samples x 2 channels at 32000 Hz, SNR 9.68 dB, relative L2 0.328, cosine 0.9455, best lag 0 samples (0.0 ms, correlation 0.9503)
+minimax-fa vs minimax-fa-earlier, video: 124 frames, PSNR mean inf (all frames identical), minimum inf dB (frame 0); frames 0/40/80/120: inf, inf, inf, inf dB
+minimax-fa vs minimax-fa-earlier, audio: 165888 samples x 2 channels at 32000 Hz, SNR 16.96 dB, relative L2 0.142, cosine 0.9899, best lag 0 samples (0.0 ms, correlation 0.9937)
+
+$ python3 av_check.py minimax-mha=minimax-mha.mp4 minimax-mha-earlier=minimax-mha-earlier.mp4
+minimax-mha: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-mha-earlier: video h264 1344x768, 124 frames at 24 fps = 5.167 s, start 0.000 s; audio aac 32000 Hz, 2 channels, 5.175 s, start 0.000 s; audio minus video duration +8.3 ms
+minimax-mha vs minimax-mha-earlier, video: 124 frames, PSNR mean inf (all frames identical), minimum inf dB (frame 0); frames 0/40/80/120: inf, inf, inf, inf dB
+minimax-mha vs minimax-mha-earlier, audio: 165888 samples x 2 channels at 32000 Hz, SNR 16.48 dB, relative L2 0.150, cosine 0.9888, best lag 0 samples (0.0 ms, correlation 0.9932)

@@ -1,29 +1,29 @@
-2026-12-11 17:05:43,323 INFO Starting server: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
-(APIServer pid=257993) INFO 12-11 17:06:04 [multiproc_executor.py:352] Starting server...
-(DiffusionWorker_SP0 pid=258344) INFO 12-11 17:07:52 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP2 pid=258346) INFO 12-11 17:07:52 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP4 pid=258348) INFO 12-11 17:07:52 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP6 pid=258350) INFO 12-11 17:07:52 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP1 pid=258345) INFO 12-11 17:07:53 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP5 pid=258349) INFO 12-11 17:07:53 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP7 pid=258351) INFO 12-11 17:07:53 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-(DiffusionWorker_SP3 pid=258347) INFO 12-11 17:07:53 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
-2026-12-11 17:08:40,838 INFO   Wall time:       42.482s
-2026-12-11 17:08:40,838 INFO   Stage durations: {"queue_wait_ms": 0.3772570053115487, "stage_0_gen_ms": 42462.606273940764}
-2026-12-11 17:08:40,838 INFO   Peak memory:     84824.000 MB
-2026-12-11 17:09:08,624 INFO   Wall time:       27.785s
-2026-12-11 17:09:08,624 INFO   Stage durations: {"queue_wait_ms": 0.531338038854301, "stage_0_gen_ms": 27776.62091096863}
-2026-12-11 17:09:08,624 INFO   Peak memory:     84952.000 MB
-2026-12-11 17:09:36,608 INFO   Wall time:       27.983s
-2026-12-11 17:09:36,608 INFO   Stage durations: {"queue_wait_ms": 0.32801099587231874, "stage_0_gen_ms": 27975.109445978887}
-2026-12-11 17:09:36,608 INFO   Peak memory:     84952.000 MB
-2026-12-11 17:10:04,719 INFO   Wall time:       28.111s
-2026-12-11 17:10:04,719 INFO   Stage durations: {"queue_wait_ms": 0.3523089690133929, "stage_0_gen_ms": 28102.64131904114}
-2026-12-11 17:10:04,719 INFO   Peak memory:     84952.000 MB
-2026-12-11 17:10:32,902 INFO   Wall time:       28.182s
-2026-12-11 17:10:32,902 INFO   Stage durations: {"queue_wait_ms": 0.31744700390845537, "stage_0_gen_ms": 28173.84318599943}
-2026-12-11 17:10:32,902 INFO   Peak memory:     84952.000 MB
-2026-12-11 17:11:01,140 INFO   Wall time:       28.237s
-2026-12-11 17:11:01,140 INFO   Stage durations: {"queue_wait_ms": 0.3604409284889698, "stage_0_gen_ms": 28229.266383103095}
-2026-12-11 17:11:01,140 INFO   Peak memory:     84952.000 MB
-2026-12-11 17:11:01,140 INFO Server command: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+2026-12-15 16:32:28,978 INFO Starting server: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+(APIServer pid=382540) INFO 12-15 16:32:49 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP6 pid=382897) INFO 12-15 16:34:34 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP7 pid=382898) INFO 12-15 16:34:35 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP0 pid=382891) INFO 12-15 16:34:35 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP3 pid=382894) INFO 12-15 16:34:35 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP2 pid=382893) INFO 12-15 16:34:35 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP5 pid=382896) INFO 12-15 16:34:35 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP1 pid=382892) INFO 12-15 16:34:36 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+(DiffusionWorker_SP4 pid=382895) INFO 12-15 16:34:36 [compile.py:103] Regional compilation applied to 52 module(s) for repeated blocks ['MiniMaxH3DiTBlock'].
+2026-12-15 16:35:21,108 INFO   Wall time:       42.092s
+2026-12-15 16:35:21,108 INFO   Stage durations: {"queue_wait_ms": 0.3224940737709403, "stage_0_gen_ms": 42072.557426057756}
+2026-12-15 16:35:21,108 INFO   Peak memory:     84824.000 MB
+2026-12-15 16:35:48,683 INFO   Wall time:       27.574s
+2026-12-15 16:35:48,683 INFO   Stage durations: {"queue_wait_ms": 0.32488699071109295, "stage_0_gen_ms": 27565.918867941946}
+2026-12-15 16:35:48,683 INFO   Peak memory:     84952.000 MB
+2026-12-15 16:36:16,412 INFO   Wall time:       27.728s
+2026-12-15 16:36:16,412 INFO   Stage durations: {"queue_wait_ms": 0.3196198958903551, "stage_0_gen_ms": 27720.270303077996}
+2026-12-15 16:36:16,412 INFO   Peak memory:     84952.000 MB
+2026-12-15 16:36:44,239 INFO   Wall time:       27.826s
+2026-12-15 16:36:44,239 INFO   Stage durations: {"queue_wait_ms": 0.2420729724690318, "stage_0_gen_ms": 27818.274913937785}
+2026-12-15 16:36:44,239 INFO   Peak memory:     84952.000 MB
+2026-12-15 16:37:12,119 INFO   Wall time:       27.878s
+2026-12-15 16:37:12,119 INFO   Stage durations: {"queue_wait_ms": 0.2934710355475545, "stage_0_gen_ms": 27870.63085695263}
+2026-12-15 16:37:12,119 INFO   Peak memory:     84952.000 MB
+2026-12-15 16:37:40,040 INFO   Wall time:       27.920s
+2026-12-15 16:37:40,040 INFO   Stage durations: {"queue_wait_ms": 0.25199807714670897, "stage_0_gen_ms": 27912.07713796757}
+2026-12-15 16:37:40,040 INFO   Peak memory:     84952.000 MB
+2026-12-15 16:37:40,040 INFO Server command: vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 8 --text-encoder-tp-size 8 --vae-patch-parallel-size 8 --trust-remote-code --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'

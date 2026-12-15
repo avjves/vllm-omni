@@ -1,56 +1,57 @@
-2026-12-11 16:56:33,915 INFO Starting server: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
-(APIServer pid=242673) INFO 12-11 16:56:55 [multiproc_executor.py:352] Starting server...
-(DiffusionWorker_SP6 pid=243055) INFO 12-11 16:58:11 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP6 pid=243055) INFO 12-11 16:58:11 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP1 pid=243050) INFO 12-11 16:58:11 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP1 pid=243050) INFO 12-11 16:58:11 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP5 pid=243054) INFO 12-11 16:58:13 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP7 pid=243056) INFO 12-11 16:58:13 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP5 pid=243054) INFO 12-11 16:58:13 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP7 pid=243056) INFO 12-11 16:58:13 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP2 pid=243051) INFO 12-11 16:58:13 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP0 pid=243049) INFO 12-11 16:58:13 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP2 pid=243051) INFO 12-11 16:58:13 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP0 pid=243049) INFO 12-11 16:58:13 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP4 pid=243053) INFO 12-11 16:58:14 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP4 pid=243053) INFO 12-11 16:58:14 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP3 pid=243052) INFO 12-11 16:58:14 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
-(DiffusionWorker_SP3 pid=243052) INFO 12-11 16:58:14 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
-(DiffusionWorker_SP0 pid=243049) WARNING 12-11 16:58:27 [decode_graph.py:276] Qwen-Image-2.1 CUDA graph decode disabled: sequence/ring parallelism changes decode shapes per rank. Falling back to eager decode.
-2026-12-11 16:58:47,248 INFO   Wall time:       3.258s
-2026-12-11 16:58:47,248 INFO   Stage durations: {"queue_wait_ms": 0.567080918699503, "stage_0_gen_ms": 3191.5483840275556}
-2026-12-11 16:58:47,248 INFO   Peak memory:     117104.0 MB
-2026-12-11 16:58:50,455 INFO   Wall time:       3.159s
-2026-12-11 16:58:50,455 INFO   Stage durations: {"queue_wait_ms": 0.6347729358822107, "stage_0_gen_ms": 3118.14445303753}
-2026-12-11 16:58:50,455 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:58:53,319 INFO   Wall time:       2.816s
-2026-12-11 16:58:53,319 INFO   Stage durations: {"queue_wait_ms": 0.5390499718487263, "stage_0_gen_ms": 2767.8685429273173}
-2026-12-11 16:58:53,319 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:58:56,161 INFO   Wall time:       2.793s
-2026-12-11 16:58:56,161 INFO   Stage durations: {"queue_wait_ms": 0.42840291280299425, "stage_0_gen_ms": 2745.3247000230476}
-2026-12-11 16:58:56,161 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:58:59,009 INFO   Wall time:       2.798s
-2026-12-11 16:58:59,009 INFO   Stage durations: {"queue_wait_ms": 0.4433050053194165, "stage_0_gen_ms": 2751.6304940218106}
-2026-12-11 16:58:59,009 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:01,887 INFO   Wall time:       2.829s
-2026-12-11 16:59:01,887 INFO   Stage durations: {"queue_wait_ms": 0.32607896719127893, "stage_0_gen_ms": 2780.071247019805}
-2026-12-11 16:59:01,887 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:04,740 INFO   Wall time:       2.804s
-2026-12-11 16:59:04,740 INFO   Stage durations: {"queue_wait_ms": 0.41747791692614555, "stage_0_gen_ms": 2754.0667690336704}
-2026-12-11 16:59:04,740 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:07,598 INFO   Wall time:       2.809s
-2026-12-11 16:59:07,598 INFO   Stage durations: {"queue_wait_ms": 0.4253980005159974, "stage_0_gen_ms": 2760.832082014531}
-2026-12-11 16:59:07,598 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:10,467 INFO   Wall time:       2.820s
-2026-12-11 16:59:10,467 INFO   Stage durations: {"queue_wait_ms": 0.35890901926904917, "stage_0_gen_ms": 2772.4100089399144}
-2026-12-11 16:59:10,467 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:13,329 INFO   Wall time:       2.815s
-2026-12-11 16:59:13,329 INFO   Stage durations: {"queue_wait_ms": 0.40486804209649563, "stage_0_gen_ms": 2766.327830031514}
-2026-12-11 16:59:13,329 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:16,199 INFO   Wall time:       2.821s
-2026-12-11 16:59:16,199 INFO   Stage durations: {"queue_wait_ms": 0.4010710399597883, "stage_0_gen_ms": 2773.3836399856955}
-2026-12-11 16:59:16,199 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:19,063 INFO   Wall time:       2.815s
-2026-12-11 16:59:19,063 INFO   Stage durations: {"queue_wait_ms": 0.4247570177540183, "stage_0_gen_ms": 2767.29755604174}
-2026-12-11 16:59:19,063 INFO   Peak memory:     121204.0 MB
-2026-12-11 16:59:19,067 INFO Server command: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+2026-12-15 16:20:09,527 INFO Starting server: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'
+(APIServer pid=356203) INFO 12-15 16:20:31 [multiproc_executor.py:352] Starting server...
+(DiffusionWorker_SP0 pid=356579) INFO 12-15 16:21:47 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP0 pid=356579) INFO 12-15 16:21:47 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP4 pid=356583) INFO 12-15 16:21:48 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP4 pid=356583) INFO 12-15 16:21:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP2 pid=356581) INFO 12-15 16:21:48 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP2 pid=356581) INFO 12-15 16:21:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP6 pid=356585) INFO 12-15 16:21:48 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP6 pid=356585) INFO 12-15 16:21:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP3 pid=356582) INFO 12-15 16:21:48 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP3 pid=356582) INFO 12-15 16:21:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP1 pid=356580) INFO 12-15 16:21:49 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP1 pid=356580) INFO 12-15 16:21:49 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP5 pid=356584) INFO 12-15 16:21:49 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP5 pid=356584) INFO 12-15 16:21:49 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP7 pid=356586) INFO 12-15 16:21:49 [diffusion_model_runner.py:357] Model runner: transformer combines CUDA graph decode with torch.compile.
+(DiffusionWorker_SP7 pid=356586) INFO 12-15 16:21:49 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP0 pid=356579) WARNING 12-15 16:21:59 [aiter_mha_v4.py:233] AITER_MHA_V4 runs causal attention with AITER flash attention in BF16.
+(DiffusionWorker_SP0 pid=356579) WARNING 12-15 16:22:02 [decode_graph.py:276] Qwen-Image-2.1 CUDA graph decode disabled: sequence/ring parallelism changes decode shapes per rank. Falling back to eager decode.
+2026-12-15 16:22:18,211 INFO   Wall time:       3.608s
+2026-12-15 16:22:18,211 INFO   Stage durations: {"queue_wait_ms": 0.2991589717566967, "stage_0_gen_ms": 3554.6729170018807}
+2026-12-15 16:22:18,211 INFO   Peak memory:     117100.0 MB
+2026-12-15 16:22:21,779 INFO   Wall time:       3.521s
+2026-12-15 16:22:21,779 INFO   Stage durations: {"queue_wait_ms": 0.4472709260880947, "stage_0_gen_ms": 3481.9293670589104}
+2026-12-15 16:22:21,779 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:24,637 INFO   Wall time:       2.809s
+2026-12-15 16:22:24,637 INFO   Stage durations: {"queue_wait_ms": 0.6943930638954043, "stage_0_gen_ms": 2765.9044548636302}
+2026-12-15 16:22:24,637 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:27,467 INFO   Wall time:       2.781s
+2026-12-15 16:22:27,467 INFO   Stage durations: {"queue_wait_ms": 0.49192795995622873, "stage_0_gen_ms": 2735.194348031655}
+2026-12-15 16:22:27,467 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:30,307 INFO   Wall time:       2.790s
+2026-12-15 16:22:30,307 INFO   Stage durations: {"queue_wait_ms": 0.40037103462964296, "stage_0_gen_ms": 2745.8796529099345}
+2026-12-15 16:22:30,307 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:33,182 INFO   Wall time:       2.828s
+2026-12-15 16:22:33,182 INFO   Stage durations: {"queue_wait_ms": 0.4883819492533803, "stage_0_gen_ms": 2783.160854014568}
+2026-12-15 16:22:33,182 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:36,030 INFO   Wall time:       2.797s
+2026-12-15 16:22:36,030 INFO   Stage durations: {"queue_wait_ms": 0.3715279744938016, "stage_0_gen_ms": 2753.2619520789012}
+2026-12-15 16:22:36,030 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:38,876 INFO   Wall time:       2.797s
+2026-12-15 16:22:38,876 INFO   Stage durations: {"queue_wait_ms": 0.36831293255090714, "stage_0_gen_ms": 2752.439438132569}
+2026-12-15 16:22:38,876 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:41,736 INFO   Wall time:       2.811s
+2026-12-15 16:22:41,736 INFO   Stage durations: {"queue_wait_ms": 0.404797843657434, "stage_0_gen_ms": 2766.3948910776526}
+2026-12-15 16:22:41,736 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:44,590 INFO   Wall time:       2.805s
+2026-12-15 16:22:44,590 INFO   Stage durations: {"queue_wait_ms": 0.4269111668691039, "stage_0_gen_ms": 2763.107026810758}
+2026-12-15 16:22:44,590 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:47,448 INFO   Wall time:       2.811s
+2026-12-15 16:22:47,448 INFO   Stage durations: {"queue_wait_ms": 0.38105202838778496, "stage_0_gen_ms": 2766.174560994841}
+2026-12-15 16:22:47,448 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:50,310 INFO   Wall time:       2.814s
+2026-12-15 16:22:50,310 INFO   Stage durations: {"queue_wait_ms": 0.35123596899211407, "stage_0_gen_ms": 2770.8693670574576}
+2026-12-15 16:22:50,310 INFO   Peak memory:     121200.0 MB
+2026-12-15 16:22:50,314 INFO Server command: vllm-omni serve Qwen/Qwen-Image-2.1 --omni --port 8098 --usp 8 --diffusion-attention-config '{"default":{"backend":"AITER_MHA_V4","aiter_mha_v4":{"format":"bf16","kv_splits":"auto"}}}'

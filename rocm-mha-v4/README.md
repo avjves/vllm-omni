@@ -1,25 +1,28 @@
 # rocm-mha-v4 evidence
 
-Qwen-Image 2.1 text-to-image and MiniMax-H3 video generation on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Software: vLLM 0.34.0, torch 2.14.0+git4a9b2df (ROCm), AITER `ea52533`, amdgpu driver 7.2.4.
+Qwen-Image 2.1 text-to-image and MiniMax-H3 text-to-audio-video generation on AMD Instinct MI350 (gfx950), one node, the same 8 GPUs in the same order for every run. Software: vLLM 0.34.0, torch 2.14.0+git4a9b2df (ROCm), AITER `ea52533`, amdgpu driver 7.2.4. Checkpoints (the cached Hugging Face revisions that every run loaded): `Qwen/Qwen-Image-2.1` at `d26bb61231c349cf6b7896fa83353113880e1ba3`, `MiniMaxAI/MiniMax-H3` at `12253298adb81e36757eabebb81d2ba1c0cc70cc`.
 
-The PR head is on current main, which needs vLLM 0.35, so the PR's commits were tested and measured on upstream main from before the vLLM 0.35 upgrade:
+The PR head (`670d0d872`, 30 commits on `075a4ba3e`) is on current main, which needs vLLM 0.35, so the PR's commits were tested and measured on upstream main from before the vLLM 0.35 upgrade:
 
-- `366ceaeef` = `ccb8246ef` + the 30 commits of this PR (the same patch as the PR head): tests, the per-format check, and the `qwen-mha-rework` and `qwen-fp8` runs.
-- `906c7685b` = `ccb8246ef` + the first 28 commits of this PR: the FLASH_ATTN and AITER_MHA_V4 pairs. The last two commits remove the optional SP padding mask flag and change how masks and `kv_splits` are routed; `qwen-mha-rework` repeats `qwen-mha` at `366ceaeef` and gives the same image, byte for byte.
+- `577c13086` = `ccb8246ef` + the 30 commits of this PR. `git diff ccb8246ef 577c13086` and `git diff 075a4ba3e 670d0d872` have the same `git patch-id --stable`. The tests, the per-format check and the five measured runs (`qwen-fa`, `qwen-mha`, `qwen-fp8`, `minimax-fa`, `minimax-mha`) ran at this revision, one after the other on the same day.
+- `906c7685b` = `ccb8246ef` + the first 28 commits of this PR. Three earlier MiniMax-H3 runs at this revision are kept as references: `minimax-fa-eager`, `minimax-fa-earlier` and `minimax-mha-earlier`. The last two commits do not change FLASH_ATTN or the MiniMax-H3 model code.
+
+This PR does not change FLASH_ATTN, the attention layer or the two models: outside the new backend, it only adds the backend's registry entry, its ring-attention rejection, its typed config and the platform's `get_gfx_arch()`. So the FLASH_ATTN runs also stand for the code without this PR.
 
 ## Runs
 
-All runs use Ulysses 8 and regional `torch.compile`; only the attention backend differs within each group.
+All runs use Ulysses 8 and regional `torch.compile` unless noted; only the attention backend differs within each group.
 
 | run | revision | model | attention backend |
 |---|---|---|---|
-| qwen-fa | `906c7685b` | Qwen-Image 2.1 | FLASH_ATTN (platform default) |
-| qwen-mha | `906c7685b` | Qwen-Image 2.1 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
-| qwen-mha-rework | `366ceaeef` | Qwen-Image 2.1 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
-| qwen-fp8 | `366ceaeef` | Qwen-Image 2.1 | AITER_MHA_V4, `format: fp8`, `kv_splits: auto` |
-| minimax-fa | `906c7685b` | MiniMax-H3 | FLASH_ATTN (platform default) |
-| minimax-mha | `906c7685b` | MiniMax-H3 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
+| qwen-fa | `577c13086` | Qwen-Image 2.1 | FLASH_ATTN (platform default) |
+| qwen-mha | `577c13086` | Qwen-Image 2.1 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
+| qwen-fp8 | `577c13086` | Qwen-Image 2.1 | AITER_MHA_V4, `format: fp8`, `kv_splits: auto` |
+| minimax-fa | `577c13086` | MiniMax-H3 | FLASH_ATTN (platform default) |
+| minimax-mha | `577c13086` | MiniMax-H3 | AITER_MHA_V4, `format: bf16`, `kv_splits: auto` |
 | minimax-fa-eager | `906c7685b` | MiniMax-H3 | FLASH_ATTN with `--enforce-eager` (sensitivity reference, 1 request) |
+| minimax-fa-earlier | `906c7685b` | MiniMax-H3 | FLASH_ATTN, the `minimax-fa` command (run-to-run reference) |
+| minimax-mha-earlier | `906c7685b` | MiniMax-H3 | AITER_MHA_V4, the `minimax-mha` command (run-to-run reference) |
 
 ## Commands
 
@@ -39,39 +42,57 @@ vllm-omni serve MiniMaxAI/MiniMax-H3 --omni --port 8098 --task-type fl2va --usp 
 curl -X POST http://localhost:8098/v1/videos/sync -F "prompt=A cat flying through the universe on a broom, playing rap music from his boombox" -F "height=768" -F "width=1344" -F "num_frames=124" -F "fps=24" -F "aspect_ratio=16:9" -F "num_inference_steps=50" -F "seed=42" -F 'extra_params={"task": "t2va"}' -o out.mp4
 ```
 
+The server command of each run is in its `log-*.txt`.
+
 ## Results
 
 Time per request is the server's `stage_0_gen_ms`, with the client's wall time next to it; peak memory is the largest per-request value the server reports over the timed requests.
 
 | run | server time, median (s) | min–max (s) | client wall time, median (s) | peak memory (MB) | delta against FLASH_ATTN (median server time) |
 |---|---|---|---|---|---|
-| qwen-fa (n=10) | 2.841 | 2.814–2.865 | 2.888 | 121198 |  |
-| qwen-mha (n=10) | 2.767 | 2.745–2.780 | 2.815 | 121204 | -2.6% |
-| qwen-mha-rework (n=10) | 2.758 | 2.726–2.790 | 2.806 | 121200 | -2.9% |
-| qwen-fp8 (n=10) | 2.402 | 2.390–2.426 | 2.449 | 121196 | -15.5% |
-| minimax-fa (n=5) | 30.584 | 30.088–30.815 | 30.592 | 84976 |  |
-| minimax-mha (n=5) | 28.103 | 27.777–28.229 | 28.111 | 84952 | -8.1% |
+| qwen-fa (n=10) | 2.837 | 2.805–2.866 | 2.883 | 121200 |  |
+| qwen-mha (n=10) | 2.765 | 2.735–2.783 | 2.807 | 121200 | -2.5% |
+| qwen-fp8 (n=10) | 2.420 | 2.395–2.460 | 2.464 | 121200 | -14.7% |
+| minimax-fa (n=5) | 30.128 | 29.812–30.225 | 30.136 | 84976 |  |
+| minimax-mha (n=5) | 27.818 | 27.566–27.912 | 27.826 | 84952 | -7.7% |
 
-qwen-mha and qwen-mha-rework differ by less than their run-to-run spread. In both MiniMax-H3 runs the request time rises by about 2% from the first to the fifth timed request; request by request, AITER_MHA_V4 is 7.7% to 8.4% faster.
+In both MiniMax-H3 runs the request time rises from the first to the fifth timed request, by 1.4% with FLASH_ATTN and 1.3% with AITER_MHA_V4; request by request, AITER_MHA_V4 is 7.5% to 7.7% faster.
 
-In the AITER_MHA_V4 runs at `366ceaeef`, the server logs `AITER_MHA_V4 runs causal attention with AITER flash attention in BF16.`: the causal segments of Qwen-Image 2.1's attention run in BF16 in every format, and the other calls in MHA v4.
+In `qwen-mha` and `qwen-fp8` the server logs `AITER_MHA_V4 runs causal attention with AITER flash attention in BF16.` once: the causal segments of Qwen-Image 2.1's attention run in BF16 in every format, and the other calls in MHA v4. The MiniMax-H3 runs log no fallback warning.
 
-Output comparison:
+## Output comparison
 
-- Qwen-Image 2.1, `bf16`: PSNR 42.9 dB between `qwen-fa.png` and `qwen-mha.png`. The `qwen-mha-rework` output is byte-identical to the `qwen-mha` output (both PNGs here are losslessly recompressed and have the same pixels).
-- Qwen-Image 2.1, `fp8`: PSNR 15.0 dB against both `qwen-fa.png` and `qwen-mha.png`. The image shows the same subject and composition with the sign text written correctly; the cat's pose and the sign's position shift. FP8 operands change the sampling path more than a rounding difference does.
-- MiniMax-H3, frames 0, 40, 80 and 120: FLASH_ATTN against AITER_MHA_V4 gives 24.9, 22.8, 23.0 and 20.6 dB. For scale, the same FLASH_ATTN kernel with and without `torch.compile` (`minimax-fa` against `minimax-fa-eager`), a rounding-only change, gives 23.3, 23.1, 23.0 and 20.2 dB on the same frames. The videos show the same scene and motion.
-- Earlier runs on an earlier revision of these commits (backend name `AITER_QUANT_ATTN`, the same `bf16` format, and the packed Ulysses exchange) gave frames identical to `minimax-fa` and `minimax-mha`, so each backend reproduces its output and the difference between them is the kernels' rounding, not run-to-run noise.
+Qwen-Image 2.1:
+
+- `bf16`: PSNR 42.9 dB between `qwen-fa.png` and `qwen-mha.png`.
+- `fp8`: PSNR 15.0 dB against both `qwen-fa.png` and `qwen-mha.png`. The image shows the same subject and composition with the sign text written correctly; the cat's pose and the sign's position shift. FP8 operands change the sampling path more than a rounding difference does.
+- The PNGs here are losslessly recompressed from the server output; the pixels are unchanged.
+
+MiniMax-H3 (`av_check.py`, output in `av_check.txt`):
+
+- Every MP4 has an H.264 video stream of 124 frames at 24 fps (5.167 s, 1344x768) and an AAC audio stream at 32 kHz, 2 channels, 5.175 s; both streams start at 0, and the audio is 8.3 ms longer than the video, less than one frame. Every pair has the same sample rate, channel count and decoded length (165888 samples), and in every pair the audio waveforms correlate best at a lag of 0 samples (searched within ±100 ms): AITER_MHA_V4 does not shift the audio against FLASH_ATTN.
+
+| pair | video PSNR, all 124 frames: mean / minimum (dB) | frames 0, 40, 80, 120 (dB) | audio SNR (dB) | audio cosine |
+|---|---|---|---|---|
+| minimax-fa vs minimax-mha | 22.8 / 20.0 | 24.9, 22.8, 23.0, 20.6 | 9.45 | 0.942 |
+| minimax-fa vs minimax-fa-eager (`torch.compile` on and off, a rounding-only change) | 22.6 / 19.2 | 23.3, 23.1, 23.0, 20.2 | 9.68 | 0.946 |
+| minimax-fa vs minimax-fa-earlier (the same command at `906c7685b`) | identical | identical | 16.96 | 0.990 |
+| minimax-mha vs minimax-mha-earlier (the same command at `906c7685b`) | identical | identical | 16.48 | 0.989 |
+
+- FLASH_ATTN against AITER_MHA_V4 differs as much as the same FLASH_ATTN kernel with and without `torch.compile`, in the frames and in the audio. The videos show the same scene and motion.
+- Each backend gives the same frames, bit for bit, at both revisions. The audio differs between the two runs of each command (SNR 16.5 to 17.0 dB, cosine 0.99), also with FLASH_ATTN, whose code and the MiniMax-H3 code are the same at both revisions: the audio is not bit-identical from run to run. So two audio tracks of the same command already differ at about 17 dB SNR; the difference between the backends and the difference between compile modes are both larger (about 9.5 dB SNR each) and of the same size.
 
 ## Operand formats
 
-`format_check.py` runs the backend once in every operand format that gfx950 supports, on random bf16 q/k/v of shape (1, 4096, 8, 128), non-causal, and compares each output with fp32 SDPA (`format_check.txt`, one GPU). It gave the same output at `906c7685b` and at `366ceaeef`. Every format runs and gives finite output, and the error grows as the operand precision drops: cosine similarity 0.999997 for `bf16`, 0.998 to 0.999 for `fp8`, `i8fp8`, `mxfp8`, `mxfp6` and `f8f6`, 0.992 for `f6f4` and 0.979 for `mxfp4`. Random inputs without structure are a hard case for low-bit formats; this check shows that each format runs, not its quality on a model.
+`format_check.py` runs the backend once in every operand format that gfx950 supports, on random bf16 q/k/v of shape (1, 4096, 8, 128), non-causal, and compares each output with fp32 SDPA (`format_check.txt`, one GPU). It gave the same output at `577c13086` as at `906c7685b`. Every format runs and gives finite output, and the error grows as the operand precision drops: cosine similarity 0.999997 for `bf16`, 0.998 to 0.999 for `fp8`, `i8fp8`, `mxfp8`, `mxfp6` and `f8f6`, 0.992 for `f6f4` and 0.979 for `mxfp4`. Random inputs without structure are a hard case for low-bit formats; this check shows that each format runs, not its quality on a model.
 
 ## Files
 
 - `qwen-*.png`, `minimax-*.mp4`: the outputs.
-- `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the timed requests.
+- `timings-*.json`: every request of a run (warm-up first): the server's stage durations, peak memory and the client's wall time; `timed_gen_seconds` holds the server time of the timed requests, and `code` the revision.
 - `log-*.txt`: server command, compile, graph and backend-path messages, and the per-request result lines, filtered from the full run logs.
+- `av_check.py`, `av_check.txt`: the MiniMax-H3 stream facts and the video and audio comparisons above (needs ffmpeg and numpy).
 - `format_check.py`, `format_check.txt`: the per-format check and its output.
-- `tests.txt`: at `366ceaeef`, `test_aiter_mha_v4.py`, `test_aiter_mha_v4_masks.py` (1 GPU) and `test_sp_plan_hooks.py`: 154 passed.
-- `cpu_suite.txt`: the `tests/diffusion/attention` CPU suite at `366ceaeef` with the GPUs hidden: 1730 passed and 157 errors; the same 157 tests end in an error at `ccb8246ef` in this container.
+- `tests.txt`: at `577c13086`, `test_aiter_mha_v4.py`, `test_aiter_mha_v4_masks.py` (1 GPU) and `test_sp_plan_hooks.py`: 155 passed.
+- `cpu_suite.txt`: the `tests/diffusion/attention` CPU suite with the GPUs hidden: at `577c13086` 1732 passed and 157 errors, at `ccb8246ef` 1662 passed and the same 157 errors in this container.
+- `pre-commit.txt`: the repository's `pre-commit` hooks on the files that `075a4ba3e..670d0d872` changes: all pass.

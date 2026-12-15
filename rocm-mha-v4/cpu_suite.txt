@@ -1,11 +1,13 @@
 pytest -q -m 'core_model and cpu' tests/diffusion/attention, GPUs hidden (HIP_VISIBLE_DEVICES= CUDA_VISIBLE_DEVICES=), same container
 
-At 366ceaeef = ccb8246ef + this PR:
-1730 passed, 13 skipped, 630 deselected, 6 warnings, 157 errors in 52.59s
+At 577c13086 = ccb8246ef + this PR:
+1732 passed, 13 skipped, 630 deselected, 6 warnings, 157 errors in 51.55s
 
-At ccb8246ef (upstream, without this PR): the same 157 tests end in ERROR; the two lists below are identical.
+At ccb8246ef (upstream, without this PR):
+1662 passed, 13 skipped, 624 deselected, 6 warnings, 157 errors in 54.94s
 
-Tests that end in ERROR in both runs:
+The same 157 tests end in ERROR in both runs; the two lists are identical:
+
 ERROR tests/diffusion/attention/test_block_sparse_ops.py::test_native_provider_failure_only_recovers_without_accelerator_fault[AcceleratorError]
 ERROR tests/diffusion/attention/test_block_sparse_ops.py::test_native_provider_failure_only_recovers_without_accelerator_fault[ImportError]
 ERROR tests/diffusion/attention/test_block_sparse_ops.py::test_native_provider_failure_only_recovers_without_accelerator_fault[RuntimeError]
